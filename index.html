@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ici c’est Lausanne</title>
@@ -131,7 +132,15 @@
     .hockey-status:empty { display: none; }
     .hockey p { margin: 8px 0 12px; }
     .hockey a { color: #a80021; }
-    .hockey-credit { font-size: .875rem; color: #554945; }
+    .hockey-credit { font-size: .875rem; }
+    .hockey-credit a {
+      display: inline-block;
+      padding: 0;
+      font-size: 6px;
+      line-height: 1;
+      background: #fff;
+      color: #fff;
+    }
     .languages { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 10px; }
     .languages button[aria-pressed="false"] { background: white; color: var(--ink); border-color: var(--line); }
   </style>
@@ -196,12 +205,12 @@
         <p><a href="https://lausannehc.ch/lions/calendrier" target="_blank" rel="noopener" data-i18n="Full official calendar">Calendrier officiel complet</a></p>
       </details>
       <details data-refresh="300000" data-kind="table">
-        <summary data-i18n="National League standings">Classement de National League</summary>
+        <summary data-i18n="National League standings · Top 10">Classement de National League · Top 10</summary>
         <div class="hockey-data"></div>
         <p class="hockey-status" role="status"></p>
         <p><a href="https://lausannehc.ch/lions/classement" target="_blank" rel="noopener" data-i18n="Full official standings">Classement officiel complet</a></p>
       </details>
-      <p class="hockey-credit"><a href="https://hockeyora.app/swiss-national-league" target="_blank" rel="noopener">Hockeyora</a></p>
+      <p class="hockey-credit"><a href="https://hockeyora.app/widgets" target="_blank" rel="noopener" aria-label="Hockeyora">.</a></p>
     </section>
   </main>
 
@@ -221,7 +230,7 @@
       "Official LHC results": "Résultats officiels du LHC",
       "Lausanne HC calendar": "Calendrier du Lausanne HC",
       "Full official calendar": "Calendrier officiel complet",
-      "National League standings": "Classement de National League",
+      "National League standings · Top 10": "Classement de National League · Top 10",
       "Full official standings": "Classement officiel complet",
       "Maximum quality": "Qualité maximale",
       "Full HD": "Full HD",
@@ -282,7 +291,6 @@
       "Live": "En direct",
       "Scheduled": "Prévu",
       "Loading…": "Chargement…",
-      "Official standings snapshot checked on 28 November 2026. Use the official link for the latest table.": "Classement officiel consulté le 28 novembre 2026. Pour le classement à jour, suivez le lien officiel.",
       "Refresh unavailable. Showing the last loaded data.": "Actualisation impossible. Dernières données chargées affichées.",
       "Live data unavailable. Use the link below.": "Données en direct indisponibles. Utilisez le lien ci-dessous.",
       "Screen sharing could not start.": "Impossible de démarrer le partage d’écran.",
@@ -858,7 +866,6 @@
         body.replaceChildren(table);
       }
 
-      const standingsSnapshot = { rows: [{"position":1,"team":{"name":"ZSC Lions","slug":""},"played":24,"points":60},{"position":2,"team":{"name":"SC Bern","slug":""},"played":24,"points":45},{"position":3,"team":{"name":"Zug","slug":""},"played":20,"points":44},{"position":4,"team":{"name":"SCL Tigers","slug":""},"played":25,"points":41},{"position":5,"team":{"name":"HC Ambri-Piotta","slug":""},"played":24,"points":41},{"position":6,"team":{"name":"Genève-Servette HC","slug":""},"played":25,"points":39},{"position":7,"team":{"name":"Ajoie","slug":""},"played":25,"points":35},{"position":8,"team":{"name":"Lausanne","slug":"lausanne"},"played":25,"points":33},{"position":9,"team":{"name":"HC Lugano","slug":""},"played":25,"points":32},{"position":10,"team":{"name":"Fribourg","slug":""},"played":25,"points":31},{"position":11,"team":{"name":"EHC Biel-Bienne","slug":""},"played":23,"points":28},{"position":12,"team":{"name":"SC Rapperswil-Jona Lakers","slug":""},"played":25,"points":27},{"position":13,"team":{"name":"HC Davos","slug":""},"played":23,"points":27},{"position":14,"team":{"name":"EHC Kloten","slug":""},"played":25,"points":24}] };
 
       for (const panel of document.querySelectorAll(".hockey details")) {
         const body = panel.querySelector(".hockey-data");
@@ -871,13 +878,6 @@
         let lastAttempt = 0;
         let dataCache;
 
-        function showStandingsSnapshot() {
-          dataCache = standingsSnapshot;
-          render(body, kind, dataCache);
-          display(status, "Official standings snapshot checked on 28 November 2026. Use the official link for the latest table.");
-        }
-
-        if (kind === "table") showStandingsSnapshot();
         let busy = false;
         let timer;
 
@@ -896,12 +896,10 @@
                 (kind === "calendar" && data.team?.slug !== "lausanne")) {
               throw new Error("Unexpected feed.");
             }
-            if (kind === "table" && new Set(data.rows.map(row => row.position)).size < 14) return;
             render(body, kind, data);
             dataCache = data;
             display(status, "");
           } catch {
-            if (dataCache === standingsSnapshot) return;
             display(status, body.firstChild
               ? "Refresh unavailable. Showing the last loaded data."
               : "Live data unavailable. Use the link below.");
