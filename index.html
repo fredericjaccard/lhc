@@ -188,6 +188,7 @@
       <button id="end" type="button" hidden data-i18n="End session">Terminer la session</button>
     </section>
 
+    <button id="playStream" type="button" hidden data-i18n="Play video">Lire la vidéo</button>
     <video id="video" controls playsinline hidden></video>
 
     <section id="qualityControls" hidden>
@@ -222,6 +223,8 @@
   <script>
     const el = id => document.getElementById(id);
     const french = {
+      "Play video": "Lire la vidéo",
+      "Video could not start. Try a lower quality and tap Play video again.": "La vidéo n’a pas démarré. Baissez la qualité, puis appuyez de nouveau sur Lire la vidéo.",
       "Share": "Partager",
       "Pairing code": "Code de connexion",
       "Watch": "Regarder",
@@ -339,6 +342,21 @@
     const quality = el("quality");
     const qualityStatus = el("qualityStatus");
     const video = el("video");
+    const playStream = el("playStream");
+
+    playStream.onclick = async () => {
+      const run = active;
+      if (!run || !video.srcObject) return;
+      try {
+        await video.play();
+        if (active === run) {
+          playStream.hidden = true;
+          say("Connected.");
+        }
+      } catch {
+        if (active === run) say("Video could not start. Try a lower quality and tap Play video again.");
+      }
+    };
     const codeLifetime = 5 * 60 * 1000;
     const defaultPreset = "maximum";
 
@@ -423,6 +441,7 @@
       run.peer?.destroy();
       run.stream?.getTracks().forEach(track => track.stop());
 
+      playStream.hidden = true;
       video.srcObject = null;
       video.hidden = true;
       quality.value = defaultPreset;
@@ -795,18 +814,19 @@
             if (video.srcObject !== stream) video.srcObject = stream;
 
             video.hidden = false;
-            if (el("qualityControls").hidden) {
-              quality.value = defaultPreset;
-              el("qualityControls").hidden = false;
-              display(qualityStatus, "Choose a lower preset if playback stutters.");
-            }
-
-            video.play().catch(() => say("Connected. Tap Play to watch."));
+            video.play().catch(() => {
+              if (active !== run) return;
+              playStream.hidden = false;
+              say("Connected. Tap Play to watch.");
+            });
           });
 
           try {
             call.answer();
             run.onConnected = monitorCall(run, call);
+            quality.value = defaultPreset;
+            el("qualityControls").hidden = false;
+            display(qualityStatus, "Choose a lower preset if playback stutters.");
           } catch (error) {
             end(run, "Connection setup failed.");
           }
