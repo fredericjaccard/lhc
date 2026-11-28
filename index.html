@@ -112,7 +112,11 @@
     #end:hover, #decline:hover { background: #f4f1ef; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-    #code { width: 9ch; font-variant-numeric: tabular-nums; }
+    .pairing-field { display: grid; grid-template-columns: max-content; }
+    .pairing-field label, .pairing-width { grid-area: 1 / 1; }
+    .pairing-width { visibility: hidden; font-weight: 700; }
+    #code { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+    #share, #watchForm button { width: 7rem; }
     #pairCode { color: #b90024; font-size: 2.5rem; font-weight: 900; letter-spacing: .16em; }
     #status { margin: 0; }
     section button:not([hidden]) + button:not([hidden]) { margin-left: 4px; }
@@ -162,12 +166,13 @@
 
     <section id="setup">
       <div id="shareControls" hidden>
-        <button id="share" type="button" data-i18n="Share a tab">Partager un onglet</button>
+        <button id="share" type="button" data-i18n="Share">Partager</button>
       </div>
 
       <form id="watchForm">
-        <div>
-          <label for="code" data-i18n="Five-digit pairing code">Code de connexion à cinq chiffres</label>
+        <div class="pairing-field">
+          <span class="pairing-width" aria-hidden="true">Code de connexion</span>
+          <label for="code" data-i18n="Pairing code">Code de connexion</label>
           <input id="code" type="text" inputmode="numeric" pattern="[0-9]{5}"
                maxlength="5" autocomplete="off" required>
         </div>
@@ -217,8 +222,8 @@
   <script>
     const el = id => document.getElementById(id);
     const french = {
-      "Share a tab": "Partager un onglet",
-      "Five-digit pairing code": "Code de connexion à cinq chiffres",
+      "Share": "Partager",
+      "Pairing code": "Code de connexion",
       "Watch": "Regarder",
       "Ready.": "Prêt.",
       "Allow viewer": "Autoriser le visionnage",
