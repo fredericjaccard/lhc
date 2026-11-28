@@ -183,8 +183,7 @@
     <section>
       <div id="pairCode" hidden></div>
       <p id="status" role="status" data-i18n="Ready.">Prêt.</p>
-      <button id="allow" type="button" hidden data-i18n="Allow viewer">Autoriser le visionnage</button>
-      <button id="decline" type="button" hidden data-i18n="Decline">Refuser</button>
+      <div id="approvals"></div>
       <button id="end" type="button" hidden data-i18n="End session">Terminer la session</button>
     </section>
 
@@ -223,6 +222,9 @@
   <script>
     const el = id => document.getElementById(id);
     const french = {
+      "Viewers connected: {value}/2.": "Appareils connectés : {value}/2.",
+      "Viewer slots are full.": "Les deux places de visionnage sont occupées.",
+      "Enter this code on up to two viewing devices within five minutes.": "Saisissez ce code sur deux appareils au maximum dans les cinq minutes.",
       "Play video": "Lire la vidéo",
       "Video could not start. Try a lower quality and tap Play video again.": "La vidéo n’a pas démarré. Baissez la qualité, puis appuyez de nouveau sur Lire la vidéo.",
       "Share": "Partager",
@@ -331,7 +333,7 @@
         for (const node of document.querySelectorAll("[data-i18n]")) {
           node.textContent = translate(node.dataset.i18n);
         }
-        for (const node of document.querySelectorAll("#status, #qualityStatus, .hockey-status")) {
+        for (const node of document.querySelectorAll("#status, #qualityStatus, .hockey-status, .approval-message")) {
           const entry = messages.get(node);
           if (entry) display(node, entry.message, entry.value);
         }
@@ -416,13 +418,17 @@
       };
     }
 
-    function hideApproval() {
-      el("allow").hidden = true;
-      el("decline").hidden = true;
+    function isActive(run) {
+      return run.host ? active === run.host && run.host.viewers.has(run) : active === run;
+    }
+
+    function updateHostStatus(host) {
+      const count = [...host.viewers].filter(viewer => viewer.connected).length;
+      say("Viewers connected: {value}/2.", count);
     }
 
     function begin(role) {
-      const run = { role, requestedQuality: defaultPreset };
+      const run = { role, requestedQuality: defaultPreset, viewers: new Set() };
       active = run;
       el("setup").hidden = true;
       el("end").hidden = false;
@@ -430,8 +436,14 @@
     }
 
     function end(run, message) {
-      if (!run || active !== run) return;
+      if (!run || !isActive(run)) return;
+      if (run.host) {
+        closeViewer(run);
+        updateHostStatus(run.host);
+        return;
+      }
       active = undefined;
+      for (const viewer of run.viewers) closeViewer(viewer);
 
       clearTimeout(run.expiry);
       clearTimeout(run.timeout);
@@ -450,12 +462,11 @@
       el("pairCode").hidden = true;
       el("setup").hidden = false;
       el("end").hidden = true;
-      hideApproval();
       say(message);
     }
 
     function sendQualityResult(run, preset, result) {
-      if (active === run && run.connection?.open) {
+      if (isActive(run) && run.connection?.open) {
         run.connection.send({
           type: "quality-result",
           preset,
@@ -468,23 +479,11 @@
     function updateQuality(run) {
       run.qualityUpdate = (run.qualityUpdate ?? Promise.resolve())
         .then(async () => {
-          if (active !== run || !run.stream) return;
+          if (!isActive(run) || !run.stream) return;
 
           const selected = run.requestedQuality;
           const preset = presets[selected];
           const track = run.stream.getVideoTracks()[0];
-
-          if (run.capturePreset !== selected) {
-            try {
-              await track.applyConstraints(captureLimits(preset));
-              run.capturePreset = selected;
-            } catch {
-              sendQualityResult(run, selected, "capture-error");
-              return;
-            }
-          }
-
-          if (active !== run) return;
 
           const sender = run.call?.peerConnection?.getSenders()
             .find(candidate => candidate.track === track);
@@ -492,6 +491,9 @@
           const [encoding] = parameters?.encodings ?? [];
 
           if (encoding) {
+            const { width, height } = track.getSettings();
+            encoding.scaleResolutionDownBy = Math.max(1,
+              (width || preset.width) / preset.width, (height || preset.height) / preset.height);
             encoding.maxBitrate = preset.bitrate;
             encoding.maxFramerate = preset.fps;
             parameters.degradationPreference = "maintain-framerate";
@@ -499,13 +501,13 @@
             try {
               await sender.setParameters(parameters);
             } catch {
-              sendQualityResult(run, selected, "automatic-bitrate");
+              sendQualityResult(run, selected, "capture-error");
               return;
             }
           }
 
-          sendQualityResult(run, selected,
-            encoding ? "applied" : "automatic-bitrate");
+          if (encoding) run.capturePreset = selected;
+          sendQualityResult(run, selected, encoding ? "applied" : "capture-error");
         })
         .catch(() => {
           sendQualityResult(run, run.requestedQuality, "capture-error");
@@ -528,11 +530,15 @@
       }, 25_000);
 
       function connected() {
-        if (active !== run || run.connected) return;
+        if (!isActive(run) || run.connected) return;
         run.connected = true;
         clearTimeout(run.timeout);
-        say("Connected.");
-        if (run.role === "sender") updateQuality(run);
+        if (run.host) {
+          updateHostStatus(run.host);
+          updateQuality(run);
+        } else {
+          say("Connected.");
+        }
       }
 
       const connection = call.peerConnection;
@@ -550,6 +556,56 @@
       call.on("error", () => end(run, "The video connection failed."));
       call.on("close", () => end(run, "The video connection ended."));
       return connected;
+    }
+
+    function closeViewer(viewer) {
+      viewer.host.viewers.delete(viewer);
+      clearTimeout(viewer.pendingTimeout);
+      clearTimeout(viewer.timeout);
+      viewer.approval?.remove();
+      viewer.call?.close();
+      viewer.connection.close();
+    }
+
+    function approveViewer(viewer) {
+      if (!isActive(viewer) || !viewer.connection.open || viewer.call) return;
+      const host = viewer.host;
+      if (Date.now() >= host.deadline) {
+        end(viewer, "Code expired. Start a new share.");
+        return;
+      }
+      clearTimeout(viewer.pendingTimeout);
+      viewer.approval.remove();
+      try {
+        const call = host.peer.call(viewer.connection.peer, host.stream, {
+          metadata: { nonce: viewer.nonce }
+        });
+        if (!call) throw new Error("Could not start the video connection.");
+        monitorCall(viewer, call);
+      } catch {
+        end(viewer, "Connection setup failed.");
+      }
+    }
+
+    function showApproval(viewer, confirmation) {
+      const row = document.createElement("div");
+      const message = document.createElement("p");
+      message.className = "approval-message";
+      display(message, "Check that the viewer displays {value}, then allow it.", confirmation);
+      row.append(message);
+      for (const [label, action] of [
+        ["Allow viewer", () => approveViewer(viewer)],
+        ["Decline", () => end(viewer, "Viewer declined. Waiting for a viewer.")]
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.i18n = label;
+        button.textContent = translate(label);
+        button.onclick = action;
+        row.append(button);
+      }
+      viewer.approval = row;
+      el("approvals").append(row);
     }
 
     function listenForViewer(run, retries = 4) {
@@ -575,72 +631,53 @@
         clearTimeout(run.timeout);
         run.deadline = Date.now() + codeLifetime;
         run.expiry = setTimeout(() => {
-          end(run, "Code expired. Start a new share.");
+          el("pairCode").hidden = true;
+          for (const viewer of run.viewers) {
+            if (!viewer.call) closeViewer(viewer);
+          }
+          if (run.viewers.size) updateHostStatus(run);
+          else end(run, "Code expired. Start a new share.");
         }, codeLifetime);
 
         el("pairCode").textContent = code;
         el("pairCode").hidden = false;
-        say("Enter this code on the viewing device within five minutes.");
+        say("Enter this code on up to two viewing devices within five minutes.");
       });
 
       peer.on("connection", connection => {
-        if (active !== run || run.peer !== peer || run.connection ||
-            !run.deadline || Date.now() >= run.deadline) {
+        if (active !== run || run.peer !== peer || !run.deadline || Date.now() >= run.deadline) {
           connection.close();
           return;
         }
-
-        run.connection = connection;
-        run.nonce = crypto.randomUUID();
-        const confirmation = randomDigits(4);
-
-        function release() {
-          if (active !== run || run.connection !== connection) return;
-
-          clearTimeout(run.pendingTimeout);
-          if (run.call) {
-            end(run, "The viewer disconnected.");
-            return;
-          }
-
-          run.connection = undefined;
-          hideApproval();
-          say("Waiting for a viewer.");
+        if (run.viewers.size >= 2) {
+          const timer = setTimeout(() => connection.close(), 5000);
+          connection.on("open", () => connection.send({ type: "room-full" }));
+          connection.on("close", () => clearTimeout(timer));
+          return;
         }
 
-        run.pendingTimeout = setTimeout(() => {
-          release();
-          connection.close();
-        }, 20_000);
+        const viewer = {
+          host: run, connection, nonce: crypto.randomUUID(), stream: run.stream,
+          requestedQuality: defaultPreset, capturePreset: defaultPreset
+        };
+        run.viewers.add(viewer);
+        const confirmation = randomDigits(4);
+        const release = () => end(viewer, "The viewer disconnected.");
+        viewer.pendingTimeout = setTimeout(release, 20_000);
 
         connection.on("open", () => {
-          if (active !== run || run.connection !== connection) return;
-
-          clearTimeout(run.pendingTimeout);
-          connection.send({
-            type: "confirmation",
-            confirmation,
-            nonce: run.nonce
-          });
-          say("Check that the viewer displays {value}, then allow it.", confirmation);
-          el("allow").hidden = false;
-          el("decline").hidden = false;
+          if (!isActive(viewer)) return;
+          clearTimeout(viewer.pendingTimeout);
+          connection.send({ type: "confirmation", confirmation, nonce: viewer.nonce });
+          showApproval(viewer, confirmation);
         });
-
         connection.on("data", message => {
-          if (active !== run || run.connection !== connection || !run.call) return;
-          if (message?.type !== "quality" ||
-              typeof message.preset !== "string" ||
-              !Object.hasOwn(presets, message.preset)) return;
-
-          run.requestedQuality = message.preset;
-          updateQuality(run);
+          if (!isActive(viewer) || !viewer.call || message?.type !== "quality" ||
+              typeof message.preset !== "string" || !Object.hasOwn(presets, message.preset)) return;
+          viewer.requestedQuality = message.preset;
+          if (viewer.connected) updateQuality(viewer);
         });
-
-        connection.on("error", () => {
-          release();
-          connection.close();
-        });
+        connection.on("error", release);
         connection.on("close", release);
       });
     }
@@ -681,43 +718,6 @@
       } catch (error) {
         end(run, "Screen sharing could not start.");
       }
-    };
-
-    el("allow").onclick = () => {
-      const run = active;
-      if (run?.role !== "sender" || !run.connection?.open || run.call) return;
-
-      if (Date.now() >= run.deadline) {
-        end(run, "Code expired. Start a new share.");
-        return;
-      }
-
-      hideApproval();
-      el("pairCode").hidden = true;
-      say("Connecting video…");
-
-      try {
-        const call = run.peer.call(run.connection.peer, run.stream, {
-          metadata: { nonce: run.nonce }
-        });
-        if (!call) throw new Error("Could not start the video connection.");
-        clearTimeout(run.expiry);
-        monitorCall(run, call);
-      } catch (error) {
-        end(run, "Connection setup failed.");
-      }
-    };
-
-    el("decline").onclick = () => {
-      const run = active;
-      if (run?.role !== "sender" || !run.connection || run.call) return;
-
-      const connection = run.connection;
-      run.connection = undefined;
-      clearTimeout(run.pendingTimeout);
-      connection.close();
-      hideApproval();
-      say("Viewer declined. Waiting for a viewer.");
     };
 
     el("watchForm").onsubmit = event => {
@@ -768,6 +768,11 @@
 
           connection.on("data", message => {
             if (active !== run) return;
+
+            if (message?.type === "room-full") {
+              end(run, "Viewer slots are full.");
+              return;
+            }
 
             if (message?.type === "quality-result") {
               if (message.preset !== quality.value) return;
