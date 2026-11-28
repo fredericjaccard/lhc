@@ -222,9 +222,9 @@
   <script>
     const el = id => document.getElementById(id);
     const french = {
-      "Viewers connected: {value}/2.": "Appareils connectés : {value}/2.",
-      "Viewer slots are full.": "Les deux places de visionnage sont occupées.",
-      "Enter this code on up to two viewing devices within five minutes.": "Saisissez ce code sur deux appareils au maximum dans les cinq minutes.",
+      "Viewers connected: {value}/4.": "Appareils connectés : {value}/4.",
+      "Viewer slots are full.": "Les quatre places de visionnage sont occupées.",
+      "Enter this code on up to four viewing devices within five minutes.": "Saisissez ce code sur quatre appareils au maximum dans les cinq minutes.",
       "Play video": "Lire la vidéo",
       "Video could not start. Try a lower quality and tap Play video again.": "La vidéo n’a pas démarré. Baissez la qualité, puis appuyez de nouveau sur Lire la vidéo.",
       "Share": "Partager",
@@ -424,7 +424,7 @@
 
     function updateHostStatus(host) {
       const count = [...host.viewers].filter(viewer => viewer.connected).length;
-      say("Viewers connected: {value}/2.", count);
+      say("Viewers connected: {value}/4.", count);
     }
 
     function begin(role) {
@@ -641,7 +641,7 @@
 
         el("pairCode").textContent = code;
         el("pairCode").hidden = false;
-        say("Enter this code on up to two viewing devices within five minutes.");
+        say("Enter this code on up to four viewing devices within five minutes.");
       });
 
       peer.on("connection", connection => {
@@ -649,7 +649,7 @@
           connection.close();
           return;
         }
-        if (run.viewers.size >= 2) {
+        if (run.viewers.size >= 4) {
           const timer = setTimeout(() => connection.close(), 5000);
           connection.on("open", () => connection.send({ type: "room-full" }));
           connection.on("close", () => clearTimeout(timer));
