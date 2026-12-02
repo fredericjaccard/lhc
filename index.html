@@ -343,7 +343,8 @@
       "Could not pair. Check the code and the network connection.": "Connexion impossible. Vérifiez le code et la connexion réseau.",
       "Code unavailable or expired. Ask for a fresh code.": "Code indisponible ou expiré. Demandez un nouveau code.",
       "Could not connect to the sharing computer.": "Impossible de se connecter à l’ordinateur qui partage.",
-      "Pairing connection failed.": "La connexion entre les appareils a échoué.",
+      "Could not open a direct pairing connection. Try connecting one device to another network.": "Impossible de relier les appareils directement. Essayez de connecter l’un des appareils à un autre réseau.",
+      "The pairing connection dropped. Re-enter the pairing code.": "La connexion entre les appareils a été interrompue. Saisissez à nouveau le code.",
       "The sharing computer closed the connection.": "L’ordinateur qui partage a fermé la connexion.",
       "The sharing browser could not apply that preset.": "Le navigateur qui partage n’a pas pu appliquer ce réglage.",
       "Preset selected. The sharing browser is managing the bitrate.": "Réglage sélectionné. Le navigateur qui partage gère le débit.",
@@ -456,7 +457,10 @@
     const peerOptions = {
       secure: true,
       config: {
-        iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+        iceServers: [{ urls: [
+          "stun:stun.l.google.com:19302",
+          "stun:stun.cloudflare.com:3478"
+        ] }]
       }
     };
 
@@ -827,7 +831,11 @@
           });
 
           run.connection = connection;
-          connection.on("error", () => end(run, "Pairing connection failed."));
+          let pairingOpened = false;
+          connection.on("open", () => { pairingOpened = true; });
+          connection.on("error", () => end(run, pairingOpened
+            ? "The pairing connection dropped. Re-enter the pairing code."
+            : "Could not open a direct pairing connection. Try connecting one device to another network."));
           connection.on("close", () => {
             end(run, "The sharing computer closed the connection.");
           });
