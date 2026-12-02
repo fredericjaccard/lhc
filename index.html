@@ -339,7 +339,10 @@
       "Could not start the video connection.": "Impossible de démarrer la connexion vidéo.",
       "Viewer declined. Waiting for a viewer.": "Demande refusée. En attente d’une nouvelle demande.",
       "Enter the five-digit pairing code.": "Saisissez le code de connexion à cinq chiffres.",
+      "Connecting to the pairing server…": "Connexion au serveur de jumelage…",
+      "The pairing server did not respond.": "Le serveur de jumelage ne répond pas.",
       "Finding the sharing computer…": "Recherche de l’ordinateur qui partage…",
+      "Waiting for confirmation from the sharing computer…": "En attente du numéro de confirmation de l’ordinateur qui partage…",
       "Could not pair. Check the code and the network connection.": "Connexion impossible. Vérifiez le code et la connexion réseau.",
       "Code unavailable or expired. Ask for a fresh code.": "Code indisponible ou expiré. Demandez un nouveau code.",
       "Could not connect to the sharing computer.": "Impossible de se connecter à l’ordinateur qui partage.",
@@ -810,10 +813,10 @@
       try {
         const peer = new Peer(peerOptions);
         run.peer = peer;
-        say("Finding the sharing computer…");
+        say("Connecting to the pairing server…");
 
         run.timeout = setTimeout(() => {
-          end(run, "Could not pair. Check the code and the network connection.");
+          end(run, "The pairing server did not respond.");
         }, 25_000);
 
         peer.on("error", error => {
@@ -825,6 +828,12 @@
         peer.on("open", () => {
           if (active !== run) return;
 
+          clearTimeout(run.timeout);
+          say("Finding the sharing computer…");
+          run.timeout = setTimeout(() => {
+            end(run, "Could not pair. Check the code and the network connection.");
+          }, 25_000);
+
           const connection = peer.connect(host, {
             reliable: true,
             serialization: "json"
@@ -832,7 +841,11 @@
 
           run.connection = connection;
           let pairingOpened = false;
-          connection.on("open", () => { pairingOpened = true; });
+          connection.on("open", () => {
+            if (active !== run) return;
+            pairingOpened = true;
+            if (!run.nonce) say("Waiting for confirmation from the sharing computer…");
+          });
           connection.on("error", () => end(run, pairingOpened
             ? "The pairing connection dropped. Re-enter the pairing code."
             : "Could not open a direct pairing connection. Try connecting one device to another network."));
