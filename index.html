@@ -230,7 +230,26 @@
       text-align: center;
       overscroll-behavior: contain;
     }
-    #fondue-egg::backdrop { background: #20070cb8; }
+    #fondue-egg::backdrop {
+      background: #20070cb8;
+      box-shadow: inset 0 0 65px 4px #e4002b66;
+      animation: egg-arena-lights 2.2s ease-in-out 1;
+    }
+    @keyframes egg-arena-lights {
+      0%, 50%, 100% { box-shadow: inset 0 0 65px 4px #e4002b66; }
+      25% { box-shadow: inset 0 0 95px 22px #e4002baa; }
+      75% { box-shadow: inset 0 0 95px 22px #ffffff80; }
+    }
+    .egg-ticket {
+      margin: 12px auto;
+      max-width: 23rem;
+      padding: 12px;
+      border: 2px dashed #a80021;
+      border-radius: 8px;
+      background: #fff0f2;
+      color: #74001a;
+    }
+    .egg-ticket strong { display: block; }
     #fondue-egg h2, #fondue-egg p { margin: 0 0 8px; }
     .egg-scoreboard {
       background: #24070d;
@@ -298,6 +317,7 @@
       font-weight: 900;
     }
     .egg-jersey strong { font-size: 1.35rem; }
+    #fondue-egg .egg-jersey-caption { margin-bottom: 22px; }
     .egg-actions, .egg-answers {
       display: flex;
       flex-wrap: wrap;
@@ -306,13 +326,14 @@
     }
     .egg-answers { display: grid; width: min(100%, 23rem); margin-inline: auto; }
     .egg-answers button { width: 100%; background: #fff; color: var(--ink); border-color: var(--line); }
-    #egg-quiz-result { min-height: 1.5em; margin-top: 6px; }
+    #egg-quiz-result { white-space: pre-line; min-height: 1.5em; margin-top: 6px; }
     #egg-reward { animation: egg-reveal .45s .85s both; }
     @media (prefers-reduced-motion: reduce) {
       .hero.egg-goal::after { content: none; }
       .hero.egg-goal .countdown-puck::before,
       .egg-lion .crest, .egg-claws, #egg-reward { animation: none; }
       .egg-puck { display: none; }
+      #fondue-egg::backdrop { animation: none; }
     }
   </style>
   <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
@@ -408,18 +429,23 @@
     <div id="egg-reward">
       <p data-i18n="You found the Lions’ secret code.">Le code des Lions a été trouvé.</p>
       <h2 id="egg-title" data-i18n="Congratulations, you’ve won a fondue!">Congratulations, vous avez gagné une fondue !</h2>
+      <p data-i18n="Collect it in Chif’s kitchen.">À retirer dans la cuisine du Chif.</p>
       <div class="egg-jersey">
         <span>FONDUE</span>
         <strong>944</strong>
       </div>
-      <p data-i18n="Jersey unlocked">Maillot débloqué</p>
+      <p class="egg-jersey-caption" data-i18n="Jersey unlocked">Maillot débloqué</p>
       <p data-i18n="You drop your bread in the fondue. What’s your penalty?">Tu perds ton pain dans la fondue. Quelle est ta pénalité ?</p>
       <div class="egg-answers">
         <button type="button" data-egg-answer data-i18n="Offside">Hors-jeu</button>
-        <button type="button" data-egg-answer="correct" data-i18n="Two minutes for cheese interference">Deux minutes pour obstruction au fromage</button>
+        <button type="button" data-egg-answer="correct" data-i18n="Cheese interference">Obstruction au fromage</button>
         <button type="button" data-egg-answer="penalty-shot" data-i18n="Penalty shot">Tir de pénalité</button>
       </div>
       <p id="egg-quiz-result" role="status"></p>
+      <div class="egg-ticket" id="egg-ticket" hidden>
+        <strong data-i18n="Fondue voucher No. 00944">Bon fondue nº 00944</strong>
+        <span data-i18n="Chif’s kitchen · 1 fondue">Cuisine du Chif · 1 fondue</span>
+      </div>
     </div>
     <div class="egg-actions">
       <form method="dialog">
@@ -447,13 +473,17 @@
       "Goal for Lausanne!": "BUT DE LAUSANNE !",
       "You found the Lions’ secret code.": "Le code des Lions a été trouvé.",
       "Congratulations, you’ve won a fondue!": "Congratulations, vous avez gagné une fondue !",
+      "Collect it in Chif’s kitchen.": "À retirer dans la cuisine du Chif.",
       "Jersey unlocked": "Maillot débloqué",
       "You drop your bread in the fondue. What’s your penalty?": "Tu perds ton pain dans la fondue. Quelle est ta pénalité ?",
       "Offside": "Hors-jeu",
-      "Two minutes for cheese interference": "Deux minutes pour obstruction au fromage",
+      "Cheese interference": "Obstruction au fromage",
       "Penalty shot": "Tir de pénalité",
-      "Correct! Two minutes in the fondue penalty box.": "Bien joué ! Deux minutes au banc de la fondue.",
       "Try again. The referee was watching the cheese.": "Réessaie. L’arbitre surveillait le fromage.",
+      "Video review…": "VÉRIFICATION VIDÉO…",
+      "Penalty confirmed!\nTwo minutes for cheese interference.": "PÉNALITÉ CONFIRMÉE !\nDeux minutes pour obstruction au fromage.",
+      "Fondue voucher No. 00944": "Bon fondue nº 00944",
+      "Chif’s kitchen · 1 fondue": "Cuisine du Chif · 1 fondue",
       "Back to the game": "Retour au match",
       "A penalty shot? The bread is already in the pot!": "Un tir de pénalité ? Le pain est déjà dans le caquelon !",
       "Match centre": "Centre des matchs",
@@ -959,20 +989,54 @@
     el("egg-lion").append(eggLion);
     const eggResult = el("egg-quiz-result");
 
+    const eggTicket = el("egg-ticket");
+    let reviewTimer;
     let hornAudio;
     fondueEgg.addEventListener("close", () => {
+      clearTimeout(reviewTimer);
       eggHero.classList.remove("egg-goal");
       if (hornAudio) hornAudio.close().catch(() => {});
       hornAudio = undefined;
     });
 
-    const quizFeedback = {
-      correct: "Correct! Two minutes in the fondue penalty box.",
-      "penalty-shot": "A penalty shot? The bread is already in the pot!"
-    };
     for (const button of fondueEgg.querySelectorAll("[data-egg-answer]")) {
-      button.onclick = () => display(eggResult, quizFeedback[button.dataset.eggAnswer]
-        ?? "Try again. The referee was watching the cheese.");
+      button.onclick = () => {
+        clearTimeout(reviewTimer);
+        if (button.dataset.eggAnswer === "correct") {
+          eggTicket.hidden = true;
+          display(eggResult, "Video review…");
+          const audio = hornAudio;
+          if (audio?.state === "suspended") audio.resume().catch(() => {});
+          reviewTimer = setTimeout(() => {
+            display(eggResult, "Penalty confirmed!\nTwo minutes for cheese interference.");
+            playEggCue(audio, 2200, 1750, .24, .045);
+            reviewTimer = setTimeout(() => {
+              eggTicket.hidden = false;
+              playEggCue(audio, 1320, 1320, .36, .06);
+            }, 350);
+          }, 900);
+        } else {
+          display(eggResult, button.dataset.eggAnswer === "penalty-shot"
+            ? "A penalty shot? The bread is already in the pot!"
+            : "Try again. The referee was watching the cheese.");
+        }
+      };
+    }
+
+    function playEggCue(audio, frequency, endFrequency, duration, volume) {
+      if (!audio || audio !== hornAudio || audio.state !== "running") return;
+
+      const start = audio.currentTime;
+      const tone = audio.createOscillator();
+      const gain = audio.createGain();
+      tone.frequency.setValueAtTime(frequency, start);
+      tone.frequency.linearRampToValueAtTime(endFrequency, start + duration);
+      gain.gain.setValueAtTime(.0001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + .015);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      tone.connect(gain).connect(audio.destination);
+      tone.start(start);
+      tone.stop(start + duration);
     }
 
     async function playGoalHorn() {
@@ -1004,11 +1068,6 @@
           tone.connect(gain);
           return tone;
         });
-        tones[0].onended = () => {
-          if (hornAudio !== audio) return;
-          hornAudio = undefined;
-          audio.close().catch(() => {});
-        };
         for (const tone of tones) {
           tone.start(start);
           tone.stop(start + 4.1);
@@ -1025,6 +1084,7 @@
       const code = el("code").value;
       if (/^(?:944|0944|00944)$/.test(code)) {
         display(eggResult, "");
+        eggTicket.hidden = true;
         eggHero.classList.add("egg-goal");
         fondueEgg.showModal();
         playGoalHorn();
