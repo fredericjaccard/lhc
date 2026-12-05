@@ -202,6 +202,118 @@
     }
     .languages { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 10px; }
     .languages button[aria-pressed="false"] { background: white; color: var(--ink); border-color: var(--line); }
+    .hero.egg-goal::after {
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(100deg, transparent 20%, #e4002bd9 46%, #fff9 53%, transparent 80%);
+      background-size: 220% 100%;
+      animation: egg-wave .9s ease-out both;
+    }
+
+    .hero.egg-goal .countdown-puck::before { animation: egg-puck-exit .55s ease-in both; }
+    @keyframes egg-wave {
+      from { background-position: 100% 0; }
+      to { background-position: 0 0; opacity: 0; }
+    }
+    @keyframes egg-puck-exit {
+      to { transform: translateX(90px) rotate(25deg); opacity: 0; }
+    }
+
+    #fondue-egg {
+      width: min(30rem, calc(100% - 28px));
+      max-height: calc(100% - 28px);
+      border: 0;
+      border-top: 6px solid var(--red);
+      border-radius: 14px;
+      padding: clamp(16px, 4vw, 26px);
+      color: var(--ink);
+      text-align: center;
+      overscroll-behavior: contain;
+    }
+    #fondue-egg::backdrop { background: #20070cb8; }
+    #fondue-egg h2, #fondue-egg p { margin: 0 0 8px; }
+    .egg-scoreboard {
+      background: #24070d;
+      color: white;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 900;
+    }
+    .egg-scoreboard time {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .egg-scene {
+      position: relative;
+      height: 90px;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      overflow: hidden;
+    }
+    .egg-lion .crest { width: 54px; animation: egg-reveal .6s .45s both; }
+    .egg-claws {
+      display: inline-block;
+      color: var(--red);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      animation: egg-reveal .5s .65s both;
+    }
+    .egg-pot { font-size: 3rem; }
+    .egg-puck {
+      position: absolute;
+      left: 72%;
+      top: 39%;
+      width: 19px;
+      height: 10px;
+      border-radius: 50%;
+      background: #222;
+      box-shadow: 0 2px 0 #555;
+      animation: egg-puck-drop 1.15s ease-in both;
+    }
+    @keyframes egg-reveal {
+      from { opacity: 0; transform: scale(.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes egg-puck-drop {
+      0% { transform: translate(-110px, -31px) rotate(-20deg); }
+      50% { transform: translate(-18px, -27px) rotate(20deg); }
+      80% { opacity: 1; }
+      100% { transform: translate(0, 10px); opacity: 0; }
+    }
+    .egg-jersey {
+      display: inline-grid;
+      gap: 2px;
+      width: 168px;
+      min-height: 112px;
+      padding: 15px 26px 12px;
+      margin: 4px 0 12px;
+      align-content: center;
+      clip-path: polygon(14% 4%, 37% 0, 44% 9%, 56% 9%, 63% 0, 86% 4%, 100% 36%, 81% 47%, 77% 38%, 77% 100%, 23% 100%, 23% 38%, 19% 47%, 0 36%);
+      background: linear-gradient(#a80021 77%, #fff 77% 82%, #a80021 82% 89%, #fff 89% 94%, #a80021 94%);
+      color: white;
+      font-weight: 900;
+    }
+    .egg-jersey strong { font-size: 1.35rem; }
+    .egg-actions, .egg-answers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .egg-answers { display: grid; width: min(100%, 23rem); margin-inline: auto; }
+    .egg-answers button { width: 100%; background: #fff; color: var(--ink); border-color: var(--line); }
+    #egg-quiz-result { min-height: 1.5em; margin-top: 6px; }
+    #egg-reward { animation: egg-reveal .45s .85s both; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero.egg-goal::after { content: none; }
+      .hero.egg-goal .countdown-puck::before,
+      .egg-lion .crest, .egg-claws, #egg-reward { animation: none; }
+      .egg-puck { display: none; }
+    }
   </style>
   <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 </head>
@@ -236,7 +348,7 @@
         <div class="pairing-field">
           <span class="pairing-width" aria-hidden="true">Code de connexion</span>
           <label for="code" data-i18n="Pairing code">Code de connexion</label>
-          <input id="code" type="text" inputmode="numeric" pattern="[0-9]{5}"
+          <input id="code" type="text" inputmode="numeric" pattern="(?:[0-9]{5}|0?944)"
                maxlength="5" autocomplete="off" required>
         </div>
         <button type="submit" data-i18n="Watch">Regarder</button>
@@ -282,6 +394,40 @@
     </section>
   </main>
 
+  <dialog id="fondue-egg" aria-labelledby="egg-title">
+    <div class="egg-scoreboard">
+      <time datetime="PT9M44S">09:44</time>
+      <span data-i18n="Goal for Lausanne!">BUT DE LAUSANNE !</span>
+    </div>
+    <div class="egg-scene" aria-hidden="true">
+      <span class="egg-lion" id="egg-lion"></span>
+      <span class="egg-claws">╱╱╱</span>
+      <span class="egg-pot">🫕</span>
+      <span class="egg-puck"></span>
+    </div>
+    <div id="egg-reward">
+      <p data-i18n="You found the Lions’ secret code.">Le code des Lions a été trouvé.</p>
+      <h2 id="egg-title" data-i18n="Congratulations, you’ve won a fondue!">Congratulations, vous avez gagné une fondue !</h2>
+      <div class="egg-jersey">
+        <span>FONDUE</span>
+        <strong>944</strong>
+      </div>
+      <p data-i18n="Jersey unlocked">Maillot débloqué</p>
+      <p data-i18n="You drop your bread in the fondue. What’s your penalty?">Tu perds ton pain dans la fondue. Quelle est ta pénalité ?</p>
+      <div class="egg-answers">
+        <button type="button" data-egg-answer data-i18n="Offside">Hors-jeu</button>
+        <button type="button" data-egg-answer="correct" data-i18n="Two minutes for cheese interference">Deux minutes pour obstruction au fromage</button>
+        <button type="button" data-egg-answer="penalty-shot" data-i18n="Penalty shot">Tir de pénalité</button>
+      </div>
+      <p id="egg-quiz-result" role="status"></p>
+    </div>
+    <div class="egg-actions">
+      <form method="dialog">
+        <button autofocus data-i18n="Back to the game">Retour au match</button>
+      </form>
+    </div>
+  </dialog>
+
   <script>
     const el = id => document.getElementById(id);
     const french = {
@@ -298,6 +444,18 @@
       "Decline": "Refuser",
       "End session": "Terminer la session",
       "Stream quality": "Qualité vidéo",
+      "Goal for Lausanne!": "BUT DE LAUSANNE !",
+      "You found the Lions’ secret code.": "Le code des Lions a été trouvé.",
+      "Congratulations, you’ve won a fondue!": "Congratulations, vous avez gagné une fondue !",
+      "Jersey unlocked": "Maillot débloqué",
+      "You drop your bread in the fondue. What’s your penalty?": "Tu perds ton pain dans la fondue. Quelle est ta pénalité ?",
+      "Offside": "Hors-jeu",
+      "Two minutes for cheese interference": "Deux minutes pour obstruction au fromage",
+      "Penalty shot": "Tir de pénalité",
+      "Correct! Two minutes in the fondue penalty box.": "Bien joué ! Deux minutes au banc de la fondue.",
+      "Try again. The referee was watching the cheese.": "Réessaie. L’arbitre surveillait le fromage.",
+      "Back to the game": "Retour au match",
+      "A penalty shot? The bread is already in the pot!": "Un tir de pénalité ? Le pain est déjà dans le caquelon !",
       "Match centre": "Centre des matchs",
       "Next LHC game": "Prochain match du LHC",
       "No upcoming LHC game listed.": "Aucun prochain match du LHC annoncé.",
@@ -403,7 +561,7 @@
         for (const node of document.querySelectorAll("[data-i18n]")) {
           node.textContent = translate(node.dataset.i18n);
         }
-        for (const node of document.querySelectorAll("#status, #qualityStatus, .hockey-status, .approval-message")) {
+        for (const node of document.querySelectorAll("#status, #qualityStatus, .hockey-status, .approval-message, #egg-quiz-result")) {
           const entry = messages.get(node);
           if (entry) display(node, entry.message, entry.value);
         }
@@ -682,7 +840,8 @@
     }
 
     function listenForViewer(run, retries = 4) {
-      const code = randomDigits(5);
+      let code;
+      do { code = randomDigits(5); } while (code === "00944");
       const peer = new Peer(namespace + code, peerOptions);
       run.peer = peer;
 
@@ -793,15 +952,90 @@
       }
     };
 
+    const fondueEgg = el("fondue-egg");
+    const eggHero = document.querySelector(".hero");
+    const eggLion = eggHero.querySelector(".crest").cloneNode();
+    eggLion.alt = "";
+    el("egg-lion").append(eggLion);
+    const eggResult = el("egg-quiz-result");
+
+    let hornAudio;
+    fondueEgg.addEventListener("close", () => {
+      eggHero.classList.remove("egg-goal");
+      if (hornAudio) hornAudio.close().catch(() => {});
+      hornAudio = undefined;
+    });
+
+    const quizFeedback = {
+      correct: "Correct! Two minutes in the fondue penalty box.",
+      "penalty-shot": "A penalty shot? The bread is already in the pot!"
+    };
+    for (const button of fondueEgg.querySelectorAll("[data-egg-answer]")) {
+      button.onclick = () => display(eggResult, quizFeedback[button.dataset.eggAnswer]
+        ?? "Try again. The referee was watching the cheese.");
+    }
+
+    async function playGoalHorn() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+
+      try {
+        const audio = new AudioContext();
+        hornAudio = audio;
+        await audio.resume();
+        if (hornAudio !== audio) return;
+
+        const start = audio.currentTime;
+        const gain = audio.createGain();
+        gain.gain.setValueAtTime(0, start);
+        gain.connect(audio.destination);
+        for (let blast = 0; blast < 5; blast++) {
+          const time = start + blast * .85;
+          gain.gain.setValueAtTime(0, time);
+          gain.gain.linearRampToValueAtTime(.065, time + .08);
+          gain.gain.setValueAtTime(.065, time + .46);
+          gain.gain.linearRampToValueAtTime(0, time + .62);
+        }
+
+        const tones = [196, 247, 294].map(frequency => {
+          const tone = audio.createOscillator();
+          tone.type = "triangle";
+          tone.frequency.value = frequency;
+          tone.connect(gain);
+          return tone;
+        });
+        tones[0].onended = () => {
+          if (hornAudio !== audio) return;
+          hornAudio = undefined;
+          audio.close().catch(() => {});
+        };
+        for (const tone of tones) {
+          tone.start(start);
+          tone.stop(start + 4.1);
+        }
+      } catch {
+        if (hornAudio) hornAudio.close().catch(() => {});
+        hornAudio = undefined;
+      }
+    }
+
     el("watchForm").onsubmit = event => {
       event.preventDefault();
+
+      const code = el("code").value;
+      if (/^(?:944|0944|00944)$/.test(code)) {
+        display(eggResult, "");
+        eggHero.classList.add("egg-goal");
+        fondueEgg.showModal();
+        playGoalHorn();
+        return;
+      }
 
       if (typeof Peer !== "function") {
         say("Could not load PeerJS. Reload the page and try again.");
         return;
       }
 
-      const code = el("code").value;
       if (!/^[0-9]{5}$/.test(code)) {
         say("Enter the five-digit pairing code.");
         return;
