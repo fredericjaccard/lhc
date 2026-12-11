@@ -180,6 +180,35 @@
     #qualityStatus { margin: 8px 0 0; color: #554945; }
     video { display: block; width: 100%; max-height: 72vh; background: #000; }
 
+
+    .shootout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+      border-left: 5px solid var(--red);
+    }
+    .shootout-copy { flex: 1 1 265px; }
+    .shootout h2 { margin: 0; font-size: 1.4rem; font-weight: 900; }
+    .shootout p { margin: 3px 0 0; line-height: 1.35; }
+    .shootout-links { display: flex; flex: 1 1 300px; flex-wrap: wrap; gap: 8px; }
+    .shootout-links a {
+      flex: 1 1 auto;
+      min-height: 44px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid var(--red);
+      border-radius: 2px;
+      background: var(--red);
+      color: white;
+      font-weight: 800;
+    }
+    .shootout-links a + a { color: #c50027; background: white; }
+    .shootout-links a:hover { color: white; border-color: #b90024; background: #b90024; }
+
     .hockey h2 { margin: 0 0 10px; font-weight: 900; }
     .hockey details { border-top: 1px solid var(--line); }
     .hockey summary { cursor: pointer; padding: 12px 0; font-weight: 800; }
@@ -391,6 +420,16 @@
       <select id="quality" aria-describedby="qualityStatus"></select>
       <p id="qualityStatus" role="status"></p>
     </section>
+    <section class="shootout" aria-labelledby="shootout-title">
+      <div class="shootout-copy">
+        <h2 id="shootout-title">Alpine Shootout</h2>
+        <p data-i18n="Shooter vs goalie. Who will win in 10 shots?">Tireur contre gardien. Qui gagnera en 10 tirs ?</p>
+      </div>
+      <div class="shootout-links">
+        <a target="_blank" rel="noopener" href="hockey.html?lang=fr" data-i18n="Play on one screen">Jouer sur un écran</a>
+        <a target="_blank" rel="noopener" href="hockey.html?lang=fr&amp;mode=online" data-i18n="Two devices">Deux appareils</a>
+      </div>
+    </section>
     <section class="hockey" aria-labelledby="hockey-title">
       <h2 id="hockey-title" data-i18n="Match centre">Centre des matchs</h2>
       <details data-refresh="60000" data-kind="scores">
@@ -486,6 +525,9 @@
       "Chif’s kitchen · 1 fondue": "Cuisine du Chif · 1 fondue",
       "Back to the game": "Retour au match",
       "A penalty shot? The bread is already in the pot!": "Un tir de pénalité ? Le pain est déjà dans le caquelon !",
+      "Shooter vs goalie. Who will win in 10 shots?": "Tireur contre gardien. Qui gagnera en 10 tirs ?",
+      "Play on one screen": "Jouer sur un écran",
+      "Two devices": "Deux appareils",
       "Match centre": "Centre des matchs",
       "Next LHC game": "Prochain match du LHC",
       "No upcoming LHC game listed.": "Aucun prochain match du LHC annoncé.",
@@ -596,6 +638,11 @@
           if (entry) display(node, entry.message, entry.value);
         }
         fillPresets();
+        for (const link of document.querySelectorAll(".shootout-links a")) {
+          const url = new URL(link.href);
+          url.searchParams.set("lang", language);
+          link.href = url;
+        }
         document.dispatchEvent(new Event("lhc-language-change"));
       };
     }
