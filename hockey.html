@@ -270,6 +270,138 @@ dialog button{min-height:45px;padding:0 17px;font:16px Jumbo,monospace}
 }
 @media(max-width:360px){#goaliePad{gap:4px}#goaliePad button{min-width:39px;width:39px}.duel #level{padding:0 6px}}
 @media(max-height:460px){#pair .modal-inner{padding:13px 20px}#pair h2{margin-bottom:6px}#pairNote{font-size:14px}#pairLine{margin-top:7px}#pair p,#pair label{margin:6px 0}#pairForm{margin:0}#pair button{min-height:39px}}
+/* Line-up on the same ice as the game. */
+#locker{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100%;height:100dvh;max-height:none;filter:none;background:linear-gradient(#140f4654,transparent 51%,#31438d33);overflow:auto;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+#locker::backdrop{background:none}
+#locker button{min-height:0;padding:0}
+#locker button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#locker .dressing{--gap:clamp(7px,1.5dvh,17px);--figure:clamp(148px,28dvh,294px);--roles:clamp(68px,9.8dvh,94px);--kit:clamp(58px,10.4dvh,110px);--spacer:clamp(52px,8vw,88px);--wide:min(94vw,clamp(680px,95dvh,914px));width:var(--wide);margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--gap);padding:max(12px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
+.lockerTop{display:flex;justify-content:center;align-items:center;width:100%}
+.logoBig{display:flex;align-items:center;gap:.28em;filter:drop-shadow(0 .1em 0 var(--night));font:clamp(27px,4.95dvh,49px)/1.04 Jumbo,monospace}
+.logoBig svg{width:2.1em}
+#locker h1{white-space:nowrap}
+#locker h1 span{display:inline;margin-left:.32em}
+#lockerLang{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));font-size:15px;color:#dcf4ff}
+#gameTabs,.linked{margin:clamp(2px,.7dvh,10px) auto 0;width:min(100%,505px);filter:drop-shadow(0 3px 0 #11142c)}
+#gameTabs .track{display:flex;justify-content:center;align-items:stretch;padding:5px}
+#gameTabs button,#practiceLevel button{min-height:clamp(35px,4.6dvh,48px);flex:1;gap:8px;padding:0 8px;color:#e1e9ff;font:clamp(13px,1.85dvh,16px) Jumbo,monospace}
+#gameTabs button:nth-child(2){flex:1.4}
+#gameTabs svg{width:1.32em;height:1.2em}
+#gameTabs button[aria-pressed=true],#practiceLevel button[aria-pressed=true]{background:var(--mint);color:var(--night);box-shadow:inset 0 -3px #37b4bb}
+#gameTabs button:focus-visible,#gameTabs button:hover,#practiceLevel button:focus-visible,#practiceLevel button:hover{background:#564f98;color:white;outline-offset:-3px}
+.linked{display:flex;justify-content:space-between;align-items:center;padding:5px 12px 5px 16px;border:3px solid var(--night);background:#252757;color:#a1ffe4;font:15px Jumbo,monospace;text-transform:uppercase}
+#linkStatus:before{content:'';display:inline-block;background:#6affb6;width:.66em;height:.66em;margin-right:9px}
+#locker #exitRoom{height:36px;font-size:14px;color:#ffd0d4;padding:0 7px}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacer);position:relative;align-self:stretch}
+.participant{--tag:var(--mint);min-width:0;display:flex;flex-direction:column;align-items:center}
+.participant:nth-child(2){--tag:#ff93a4}
+#locker .rolePick{display:flex;flex-direction:column;justify-content:center;gap:5px;background:#171939ef;color:white;min-height:var(--roles);width:100%;padding:7px 4px;clip-path:var(--panel);box-shadow:inset 0 3px #716cb0,inset 0 -4px #13132c;font:clamp(14px,1.9dvh,18px)/1.08 Jumbo,monospace;text-shadow:0 2px #181a3b}
+.rolePick span{color:var(--tag);letter-spacing:.04em}
+.rolePick b{font:clamp(22px,3.35dvh,33px)/1.12 Jumbo,monospace;transform:skew(-6deg);text-shadow:0 3px #565497}
+.rolePick small{font:600 clamp(12px,1.6dvh,15px) Arial,sans-serif;text-transform:none;color:#d1e0ff}
+#locker .rolePick:hover,#locker .rolePick:focus-visible{background:#333267}
+#locker #flip{position:absolute;left:50%;top:calc(var(--roles) * .5);translate:-50% -50%;width:calc(var(--spacer) - 12px);min-width:0;height:clamp(43px,6dvh,56px);color:var(--gold)}
+#locker #flip svg{width:50%;height:60%}
+.portrait{image-rendering:pixelated;width:auto;max-width:125%;height:var(--figure);object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px #193e684d)}
+.kitFrame{width:100%;max-width:calc(var(--kit)*3.45 + 42px);filter:drop-shadow(0 4px 0 #1d1b39)}
+.kitTray{padding:clamp(8px,1.15dvh,12px) 9px 9px}
+.uniforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#locker [data-kit]{display:flex;position:relative;background:#30345d;min-width:0;border:3px solid #4b5286;height:var(--kit);padding:3px}
+#locker [data-kit]:not(:disabled):hover{background:#525889}
+#locker [data-kit]:disabled{cursor:default;opacity:1}
+#locker [data-kit][aria-pressed=true]{background:#4d4370;border-color:var(--gold);box-shadow:inset 0 -3px #7b5e43}
+#locker [data-kit][aria-pressed=true]::after{content:'';position:absolute;right:-1px;bottom:-1px;width:17px;height:17px;background:var(--gold);clip-path:polygon(100% 0,100% 100%,0 100%)}
+#locker [data-kit] canvas{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.uniformName{font:clamp(14px,1.95dvh,18px)/1.18 Ice,monospace;letter-spacing:.015em;color:#fcfdff;text-transform:uppercase;margin:9px 0 2px}
+.startActions{display:flex;align-items:center;flex-direction:column;gap:calc(var(--gap)*.65);width:100%}
+#halfToggle{display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:38px;gap:10px;color:#121638;font:700 clamp(15px,2dvh,18px) Arial,sans-serif;text-shadow:0 1px #eefbff}
+#halfToggle input{appearance:none;cursor:pointer;position:relative;border:3px solid #181936;background:#575784;border-radius:0;margin:0;width:42px;height:23px;box-shadow:0 2px 0 #4a5481}
+#halfToggle input:before{content:'';position:absolute;top:2px;left:2px;background:white;width:13px;height:13px}
+#halfToggle input:checked{background:#219a8a}
+#halfToggle input:checked:before{left:21px;background:#8dffe7}
+#practiceLevel{display:flex;align-items:stretch;padding:3px;background:#222047;border:2px solid #11142d;gap:3px;max-width:100%;width:340px}
+#practiceLevel button{min-height:33px}
+#locker #playNow{color:#191635;min-height:clamp(48px,7.4dvh,71px);min-width:min(100%,320px);max-width:100%;padding:0 30px;font-size:clamp(22px,3.25dvh,31px);box-shadow:inset 0 4px #fff49a,inset 0 -6px #df8737;letter-spacing:.04em;gap:.6em;text-shadow:0 1px 0 #fff5ad}
+#locker #playNow svg{height:.86em;width:.73em}
+#locker #playNow[data-ready=true]{background:#75f9db;box-shadow:inset 0 4px #befffa,inset 0 -6px #2caeab}
+#locker #playNow[data-ready=true] svg{display:none}
+#playNow:active{transform:translateY(2px)}
+#locker #playNow:disabled{opacity:.68;cursor:wait}
+#locker #playNow:focus-visible{box-shadow:inset 0 0 0 4px #fff}
+.duel #goalsLabel,.duel #bestLabel{font:inherit}
+#call.halftime{text-align:center;white-space:normal;width:96%;font-size:clamp(20px,min(4.2dvh,5.6vw),44px);line-height:1.35}
+@media(max-width:680px){
+ #locker .dressing{--spacer:16px;--kit:clamp(46px,15vw,74px);--figure:clamp(130px,44vw,232px);--roles:clamp(72px,10dvh,87px);--gap:clamp(9px,1.9dvh,19px);--wide:calc(100vw - 20px)}
+ .logoBig{font-size:clamp(16px,5.1vw,29px);margin-right:35px}.logoBig svg{width:1.8em}
+ #lockerLang{top:auto;right:10px;height:35px;min-width:37px;font-size:13px}
+ .lockerTop{min-height:36px;position:relative}#locker #lockerLang{right:0}
+ #gameTabs button{font-size:clamp(11px,3.35vw,16px);min-height:37px;padding:0 4px;gap:5px}
+ #gameTabs button:nth-child(2){flex:1.5}
+ #locker .rolePick{font-size:clamp(11px,3.42vw,16px)}
+ .rolePick b{font-size:clamp(15px,4.25vw,23px)}
+ .rolePick small{font-size:clamp(11px,3.05vw,15px)}
+ #locker #flip{width:41px;height:41px}
+ .uniforms{gap:3px}.kitTray{padding:7px 4px}
+ .uniformName{font-size:clamp(11px,3.18vw,16px);margin:8px 0 2px}
+ #locker [data-kit]{border-width:2px;padding:0}
+ #locker [data-kit][aria-pressed=true]::after{width:12px;height:12px}
+ #halfToggle{font-size:clamp(13px,3.65vw,16px);gap:7px}
+ #locker #playNow{min-width:75%;font-size:clamp(17px,5.3vw,26px);padding:0 15px}
+ #locker .linked{font-size:13px;padding:3px 6px 3px 9px}
+}
+@media(max-width:445px){#gameTabs svg{display:none}}
+@media(max-height:710px) and (orientation:portrait){
+ #locker .dressing{--figure:clamp(98px,24dvh,167px);--gap:8px;--roles:65px;--kit:clamp(42px,8.2dvh,53px)}
+ #gameTabs{margin:0}#locker .rolePick{gap:3px}#halfToggle{min-height:34px}
+}
+@media(max-height:590px) and (orientation:landscape){
+ #locker .dressing{--figure:clamp(95px,33dvh,172px);--kit:clamp(42px,11.5dvh,63px);--gap:clamp(5px,1.6dvh,8px);--roles:clamp(47px,12dvh,65px);--wide:min(96vw,720px);--spacer:54px;display:grid;grid-template-columns:1fr 1.7fr;grid-template-rows:auto auto auto;align-content:center;padding:6px 0}
+ .lockerTop{position:static;min-height:auto}.logoBig{margin:0;font-size:clamp(13px,2.1vw,18px)}.logoBig svg{width:1.75em}
+ #gameTabs,.linked{margin:0;justify-self:center;max-width:calc(100% - 50px)}
+ #gameTabs .track{padding:3px}#gameTabs button,#practiceLevel button{font-size:clamp(11px,1.62vw,15px);min-height:30px;gap:4px;padding:0 4px}#gameTabs svg{display:none}
+ #locker #lockerLang{height:36px;min-width:38px;top:9px;right:2vw;font-size:13px}
+ .players,.startActions{grid-column:1/-1}.startActions{flex-direction:row;gap:22px;justify-content:center}
+ #locker .rolePick{min-height:var(--roles);flex-direction:row;gap:7px;flex-wrap:wrap;padding:6px 8px 7px;font-size:13px}
+ .rolePick b{font-size:15px}.rolePick small{display:block;width:100%;font-size:12px;margin-top:-3px}
+ .kitTray{padding:5px;display:flex;align-items:center;gap:6px}.kitFrame{max-width:100%}
+ .uniforms{width:65%;gap:4px}#locker [data-kit]{border-width:2px;padding:0}.uniformName{font-size:12px;line-height:1.35;margin:0;flex:1}
+ #locker #playNow{min-height:40px;font-size:16px;min-width:160px;padding:0 18px}
+ #halfToggle{font-size:13px}#practiceLevel{width:255px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #locker .dressing{--figure:94px;--gap:4px;--kit:39px;--roles:45px}.rolePick small{display:none}
+}
+.selecting main>.hud{visibility:hidden}
+body.practiceNet #matchIcon{display:none}
+body.practiceNet #level .meter{display:block}
+#duelBar{font-size:clamp(12px,1.04vw,17px)}
+@media(max-width:940px){.shared #keeperLabel{display:none}.shared #keeperCue{border:0;padding:0}}
+@media(max-width:350px){.shared #shooterCue svg{display:none}}
+@media(max-width:720px) and (orientation:landscape){.shared #shooterCue svg{display:none}#duelBar{font-size:11px}}
+@media(max-width:590px){.shared #shooterCue{min-width:0}}
+#locker{overflow-x:hidden}
+#lockerTitle:focus{outline:none}
+#locker:has(+ #pair[open]) .dressing{visibility:hidden}
+#locker + #pair::backdrop{background:#10153588}
+#locker #flip svg{shape-rendering:crispEdges}
+#locker .portrait{margin-block:clamp(3px,.8dvh,9px);max-width:calc(100% + 19px)}
+@media(max-height:620px){#locker .portrait{margin:1px 0}}
+@media(max-width:340px){#locker .rolePick{gap:5px}.uniforms{gap:2px}.kitTray{padding-inline:3px}}
+body.duel:not(.practiceNet) .mark:is(.miss,.goal):after,body.duel:not(.practiceNet) .mark:is(.miss,.goal):before{display:none}
+#locker .linked #exitRoom:focus-visible{outline-offset:0}
+#locker input:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+@media(max-width:960px){.duel .score .label{font-size:.84em}}
+@media(max-width:375px){.duel .score .label{font-size:.8em}}
+.titleBlock{display:grid;justify-items:center;gap:clamp(8px,1.6dvh,16px)}
+.season{display:flex;align-items:center;gap:13px;text-transform:uppercase;color:#fff6eb;font:clamp(14px,1.88dvh,18px) Jumbo,monospace;letter-spacing:.08em;text-shadow:0 2px #3a265e,0 -1px #3a265e;-webkit-text-stroke:3px #382653;paint-order:stroke fill}
+.season:before,.season:after{content:"";width:2.6em;height:3px;background:#ffd96a;box-shadow:0 2px #48306a}
+@media(max-width:680px){
+ .season{font-size:clamp(11px,3.1vw,15px);margin-right:29px;gap:7px}
+ .season:before,.season:after{width:1.5em;height:2px}
+ .titleBlock{gap:10px}
+}
+@media(max-height:590px) and (orientation:landscape){.season{display:none}}
+@media(max-height:645px) and (min-width:681px){.titleBlock{gap:8px}.season{font-size:12px}}
 </style>
 
 </head>
@@ -335,6 +467,64 @@ dialog button{min-height:45px;padding:0 17px;font:16px Jumbo,monospace}
 </div>
 </div>
 <dialog id="modal" aria-labelledby="title"><div class="frame"><div class="inner modal-inner"><h2 id="title"></h2><div id="content"></div><div id="choice"><button id="cancel"></button><button id="accept" class="primary"></button></div></div></div></dialog>
+<dialog id="locker" aria-labelledby="lockerTitle">
+ <div class="dressing">
+  <header class="lockerTop">
+   <div class="titleBlock"><div class="logoBig">
+<svg viewBox="0 0 46 34" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#10132e" d="M1 9h11V6h14V4h12v2h5v3h3v14h-3v3h-5v2H23v-2h-5v-2H9v-3H3v-5h8v-2H1z"/>
+<path fill="#a0eeff" d="M2 10h20v2H2zm8 4h15v2H10zM5 18h14v2H5zm8 4h11v2H13z"/>
+<path fill="#495594" d="M20 10h4V8h4V6h9v2h5v3h2v6h-4v2H26v-2h-4v-3h-2z"/>
+<path fill="#adceff" d="M20 10h3V8h5V6h10v2H28v2h-4v4h-4zm3 4h4v2h11v2H27v-1h-4zm15 0h5v2h-5z"/>
+<path fill="#23294c" d="M22 19h5v2h13v-2h3v4h-5v2H27v-2h-5z"/>
+<path fill="white" d="M28 8h7v2h-7zM24 10h4v2h-4zM2 10h9v2H2z"/>
+</svg>
+<h1 tabindex="-1" id="lockerTitle" aria-label="Alpine Shootout">Alpine<span>Shootout</span></h1>
+</div><div class="season">Lausanne HC · 2026/27</div></div>
+   <button class="pixel" id="lockerLang">FR</button>
+  </header>
+  <div id="gameTabs" class="frame"><div class="inner track">
+    <button data-tab="shared"><svg viewBox="0 0 22 18"><use href="#playersIcon"/></svg><span id="sharedTab"></span></button>
+    <button data-tab="network"><svg viewBox="0 0 24 20"><path d="M0 1h14v2H2v12h9v2H0zM11 6h12v14H11zm2 2v8h8V8z" fill-rule="evenodd"/></svg><span id="netTab"></span></button>
+    <button data-tab="solo"><svg viewBox="0 0 18 20"><path d="M5 1h8v2h1v6h-2v2H6V9H4V3h1zm-2 12h12v2h2v5H1v-5h2z"/></svg><span id="soloTab"></span></button>
+  </div></div>
+  <div class="linked" hidden id="linked"><div id="linkStatus"></div><button id="exitRoom"></button></div>
+  <div class="players">
+   <section class="participant" aria-labelledby="name0">
+  <button class="rolePick" id="flip0"><span id="name0"></span><b id="role0"></b><small id="keys0"></small></button>
+  <canvas class="portrait" id="portrait0" width="184" height="154" aria-hidden="true"></canvas>
+  <div class="frame kitFrame"><div class="inner kitTray">
+    <div class="uniforms" role="group" id="kits0">
+      <button data-kit="0"><canvas aria-hidden="true"></canvas></button>
+      <button data-kit="1"><canvas aria-hidden="true"></canvas></button>
+      <button data-kit="2"><canvas aria-hidden="true"></canvas></button>
+    </div>
+    <div class="uniformName" id="kitName0"></div>
+  </div></div>
+</section>
+<section class="participant" aria-labelledby="name1">
+  <button class="rolePick" id="flip1"><span id="name1"></span><b id="role1"></b><small id="keys1"></small></button>
+  <canvas class="portrait" id="portrait1" width="184" height="154" aria-hidden="true"></canvas>
+  <div class="frame kitFrame"><div class="inner kitTray">
+    <div class="uniforms" role="group" id="kits1">
+      <button data-kit="0"><canvas aria-hidden="true"></canvas></button>
+      <button data-kit="1"><canvas aria-hidden="true"></canvas></button>
+      <button data-kit="2"><canvas aria-hidden="true"></canvas></button>
+    </div>
+    <div class="uniformName" id="kitName1"></div>
+  </div></div>
+</section>
+
+   <button id="flip" class="pixel"><svg viewBox="0 0 24 20"><path d="M2 4h14V0h2v2h2v2h2v4h-2v2h-2v2h-2V8H2zM22 12H8V8H6v2H4v2H2v4h2v2h2v2h2v-4h14z"/></svg></button>
+  </div>
+  <div class="startActions">
+   <label id="halfToggle"><input type="checkbox" id="switchPlay"><span id="switchText"></span></label>
+   <div role="group" id="practiceLevel" hidden><button data-skill="0"></button><button data-skill="1"></button><button data-skill="2"></button></div>
+   <button class="primary" id="playNow"><svg viewBox="0 0 15 18"><path d="M1 0h3v2h3v2h3v2h3v2h2v2h-2v2h-3v2H7v2H4v2H1z"/></svg><span id="playTitle"></span></button>
+  </div>
+  <div class="sr" role="status" id="lineupStatus"></div>
+ </div>
+</dialog>
 <dialog id="pair" aria-labelledby="pairTitle">
 <div class="frame"><div class="inner modal-inner"><h2 id="pairTitle"></h2>
 <div id="pairStart"><p id="pairIntro"></p><button id="pairCreate" class="primary"></button>
@@ -700,6 +890,94 @@ function buildWorld(){
  layer(keeperArt,160,139);layer(playerArt,235,161);layer(ink);c=ctx
 }
 
+// Three original pixel uniforms, based on the LHC 2026/27 home, away and third kits.
+// The left-to-right diagonal reverses between the jersey front and back.
+const kits=[
+ {main:'#e41939',edge:'#720c30',fold:'#b20f30',light:'#ff5262',stripe:'#fff9ef',ink:'#fffaf1',trim:'#9c0922',patch:'#00884a'},
+ {main:'#fffdf6',edge:'#8091b0',fold:'#c9d5ea',light:'#fff',stripe:'#e41531',ink:'#e01230',trim:'#fffcf4',patch:'#088952'},
+ {main:'#1a1b26',edge:'#080915',fold:'#10111b',light:'#414553',stripe:'#e51931',ink:'#fffef5',trim:'#d42033',patch:'#e8e8e5'}
+];
+const digits=[
+ ['01110','11011','11011','11011','11011','11011','01110'],
+ ['00110','01110','11110','00110','00110','00110','01111'],
+ ['01110','11011','00011','00110','01100','11000','11111'],
+ null,null,null,null,['11111','11011','00011','00110','00110','01100','01100'],
+ ['01110','11011','11011','01110','11011','11011','01110']
+];
+const nameGlyphs={L:[4,4,4,4,7],A:[2,5,7,5,5],U:[5,5,5,5,7],S:[7,4,7,1,7],N:[5,7,7,7,5],E:[7,4,6,4,7]};
+function backName(k){
+ for(let i=0;i<8;i++){
+  const letter=nameGlyphs['LAUSANNE'[i]];
+  for(let y=0;y<5;y++)for(let x=0;x<3;x++)if(letter[y]&(4>>x))dot(-19+i*4+x,y-70,k.ink)
+ }
+}
+function playerNumber(id,k){
+ const pair=id===0?[1,7]:[2,8];
+ for(let pass=1;pass>=0;pass--)pair.forEach((n,i)=>{
+  digits[n].forEach((r,j)=>{
+   for(let a=0;a<5;a++)if(r[a]==='1')box(-16+17*i+3*a-pass,-63+j*3-pass,3+pass*2,3+pass*2,pass?k.trim:k.ink)
+  })
+ })
+}
+// A tiny heraldic lion on a flat-top shield. Keep lettering crisp even in the crease.
+const badgeRows=[
+ '1000010100111','1000010100100','1000011100100','1000010100100','1110010100111',
+ '0000000000000','0001111000110','0111111101101','0011011101001','0000111101100',
+ '1001111100100','1111111110100','0000111111100','0011101111000','0010001101000',
+ '0000011001100','0001100001100'
+];
+function crest(x,y){
+ shape(x,y,1,false,()=>{
+  const dark='#9a1026',scarlet='#da0d2a';
+  poly([-10,-11,10,-11,10,2,8,7,0,12,-8,7,-10,2],dark);
+  poly([-9,-10,9,-10,9,2,7,6,0,11,-7,6,-9,2],'#fffdf9');
+  for(let j=0;j<badgeRows.length;j++)for(let i=0;i<13;i++)if(badgeRows[j][i]==='1')dot(i-6,j-8,scarlet)
+ })
+}
+function cloth(k){
+ const ink=k===kits[2]?'#f0f3fb':'#202536';
+ // Chest marks and epaulettes, simplified to match the low-resolution sprites.
+ for(let dir of [-1,1])shape(0,0,1,dir===-1,()=>{
+   poly([14,10,21,12,31,17,27,24,15,17],k.patch);
+   line(17,14,26,18,F,2);
+   line(16,16,21,18,F);
+   box(9,22,12,4,ink);box(10,23,10,1,k.main);
+   box(12,28,7,4,k===kits[2]?'#dddde1':'#cf9b42');
+   poly([26,26,34,28,36,36,29,35],k===kits[2]?'#eeeef3':'#164b97');
+   line(28,30,34,32,k===kits[2]?D:'#f7cf46',2)
+ })
+}
+function shirt(canvas,index){
+ const prev=c,k=kits[index];
+ layer(canvas,96,91);c.translate(48,0);
+ const rim=[-11,4,-6,7,5,7,11,4,34,13,39,24,47,64,32,70,25,50,26,82,10,86,-10,86,-26,82,-25,50,-32,70,-47,64,-39,24,-34,13];
+ poly(rim,'#080c21');path([...rim,-11,4],'#080c21',3);
+ for(let dir of [-1,1])shape(0,0,1,dir<0,()=>{
+   poly([10,6,32,15,37,25,45,63,33,67,23,41,20,34,0,23,0,10],k.main);
+   poly([25,32,30,39,36,65,33,67,23,43],k.fold);
+   poly([30,49,41,45,43,53,32,57],k.stripe);
+   line(33,59,42,55,index===2?F:k.stripe,2);
+   path([28,16,32,18,36,29,38,41],k.light,2)
+ });
+ poly([-11,7,10,7,27,17,22,48,24,81,9,84,-11,84,-24,81,-23,38,-27,18],k.main);
+ poly([-24,27,-18,38,-19,58,-12,79,-22,81],k.fold);
+ poly([24,30,18,48,22,59,18,78,24,81,22,44],k.fold);
+ if(index===2){
+  poly([-23,31,23,63,23,74,-23,42],k.stripe);
+  path([-22,46,22,77],F,2)
+ }else{
+  poly([-22,41,24,68,24,80,12,83,-23,61],k.stripe);
+  path([-22,36,22,63],k.stripe,2)
+ }
+ path([-21,61,-21,79,-10,81,10,81,21,79,21,74],k.edge+'94',3);
+ path([-12,6,-9,13,0,18,9,13,12,6],k.stripe,3);
+ poly([-10,6,10,6,6,11,0,14,-7,11],D);
+ cloth(k);crest(0,43);
+ box(-10,61,21,3,index===2?F:'#0970ba');
+ box(-6,62,2,1,k.main);box(-2,62,7,1,k.main);
+ c=prev
+}
+
 // Pixel sprites. Coordinates for the keeper and the collision shapes share the same units.
 const D='#10152f',N='#1c2851',B='#3c5488',G='#7997bc',L='#b7d4ed',F='#f4faff',R='#eb2343',K='#961339',V='#630f33',A='#ff5a58';
 function net(back,flex){
@@ -779,7 +1057,8 @@ function blocker(){
  path([-5,4,1,-3,5,-4],R,3);path([-3,6,2,1,5,0],B,2);
  box(-4,-6,6,2,L);line(-4,8,5,8,B)
 }
-function goalie(p){
+function goalie(p,index=playingKit(false)){
+ const k=kits[index];
  const {x,lean,drop,catchX,catchY,blockX,blockY}=p;
  const sway=rd(lean),dy=rd(drop);
  sprite(keeperArt,C+x*unit,base+4*unit,unit,()=>{
@@ -791,17 +1070,25 @@ function goalie(p){
   for(let [xx,yy,d] of [[blockX,blockY,-1],[catchX,catchY,1]]){
    const shx=sway+d*14,shy=-51+dy;
    let ex=rd(lerp(shx,xx,.67)+d*3),ey=rd(lerp(shy,yy,.6)+7);
-   path([shx,shy,ex,ey,xx,yy],D,15);path([shx,shy,ex,ey,xx,yy],K,12);
-   path([shx,shy-2,ex,ey-3,xx,yy-3],R,9);
-   line(ex-3,ey-3,ex+4,ey,F,4);line(ex-3,ey+1,ex+3,ey+3,N,2);
+   path([shx,shy,ex,ey,xx,yy],D,15);path([shx,shy,ex,ey,xx,yy],k.edge,12);
+   path([shx,shy-2,ex,ey-3,xx,yy-3],k.main,9);
+   line(ex-3,ey-3,ex+4,ey,k.stripe,4);line(ex-3,ey+1,ex+3,ey+3,index===2?F:k.stripe,1);
+   line(shx+d*4,shy-4,shx+d*8,shy-2,k.patch,4);
+   line(ex-2,ey-7,ex+2,ey-5,index===2?F:'#3253a0',3);
   }
   shape(sway,dy,1,false,()=>{
     poly([-19,-55,-12,-60,10,-60,19,-56,20,-47,17,-39,20,-29,12,-24,-12,-24,-19,-29,-16,-40,-20,-48],D);
-    poly([-17,-54,-12,-58,10,-58,17,-55,18,-47,15,-39,17,-30,10,-28,-13,-28,-17,-31,-14,-41,-18,-49],K);
-    poly([-16,-53,-10,-57,9,-57,16,-53,13,-41,14,-34,-13,-33,-12,-42,-16,-47],R);
-    path([-17,-51,-14,-55,-9,-56],A,3);path([16,-51,14,-54,10,-55],A,2);
-    path([-14,-35,0,-33,15,-35],F,3);path([-15,-31,-1,-29,15,-31],N,2);
-    box(-6,-46,13,4,F);box(-2,-50,5,13,F)
+    poly([-17,-54,-12,-58,10,-58,17,-55,18,-47,15,-39,17,-30,10,-27,-13,-27,-17,-31,-14,-41,-18,-49],k.fold);
+    poly([-16,-53,-10,-57,9,-57,16,-53,13,-41,15,-32,8,-28,-13,-29,-13,-40,-16,-47],k.main);
+    path([-16,-51,-14,-54,-9,-55],k.light,3);path([16,-51,14,-54,10,-55],k.light,2);
+    poly([-14,-46,15,-34,15,-30,10,-28,-14,-40],k.stripe);
+    if(index===2)line(-14,-38,8,-28,F,1);else line(-14,-48,14,-37,k.stripe);
+    for(const side of [-1,1]){
+      line(side*10,-55,side*15,-53,k.patch,3);
+      box(side>0?10:-15,-50,6,2,index===2?F:D)
+    }
+    crest(0,-41);
+    line(-5,-29,5,-29,index===2?F:'#345489',1)
   });
   const pad=pads(drop);
   for(let i of [-1,1])shape(i*pad.x,pad.y,1,i<0,()=>{
@@ -819,7 +1106,7 @@ function goalie(p){
   shape(sway+rd(lean*.2),-64+dy,1,false,mask)
  })
 }
-const T='#11c6ce',TT='#61f5e7',TS='#0588ae',TD='#13537e',OB='#263e72';
+const OB='#263e72';
 function skate(){
  poly([-12,-16,10,-14,10,-8,16,-4,18,1,16,6,-12,6,-15,1],D);
  poly([-10,-13,8,-12,8,-7,14,-2,16,1,0,1,-12,-1],N);
@@ -828,10 +1115,10 @@ function skate(){
  box(-8,3,3,2,G);box(8,3,3,2,G);line(-12,6,16,6,D,2);line(-9,5,15,5,L);
  for(let i=0;i<3;i++)line(1+i*3,-10+2*i,4+i*3,-11+2*i,F)
 }
-function sleeve(points){
- path(points,D,23);path(points,TD,19);path(points,T,15);
+function sleeve(points,k){
+ path(points,D,23);path(points,k.edge,19);path(points,k.main,15);
 }
-function helmet(){
+function helmet(k){
  poly([-20,-4,-20,-14,-16,-20,-11,-23,7,-23,15,-20,20,-14,21,1,17,9,12,13,-14,13,-18,8],D);
  poly([-17,-6,-17,-14,-12,-19,-6,-21,6,-21,13,-18,17,-13,18,-5,14,7,11,10,-13,10,-16,6],N);
  poly([-17,-10,-14,-16,-8,-20,5,-20,12,-17,15,-12,7,-14,-3,-13,-9,-9,-16,-5],OB);
@@ -839,9 +1126,9 @@ function helmet(){
  path([-16,-7,-7,-10,5,-11,10,-9],B,2);
  for(let i of [-13,-7,2,8]){box(i,-6,4,3,D);box(i+1,-3,3,1,B)}
  path([-15,0,-11,3,9,3,14,-1],D,3);path([-13,5,-9,6,7,6],OB,2);
- box(-7,3,10,3,T);box(4,3,3,3,F);box(15,-6,3,7,B);
+ box(-7,3,10,3,k.stripe);box(4,3,3,3,F);box(15,-6,3,7,B);
  box(16,-3,2,2,L);box(16,3,3,5,'#d98361');box(19,-7,3,2,L);box(19,-4,2,6,'#708fb8');
- path([-19,-8,-16,-13,-11,-15],T,2);box(-5,-18,7,1,L);
+ path([-19,-8,-16,-13,-11,-15],k.main,2);box(-5,-18,7,1,L);
  for(let i=0;i<4;i++)line(-13+i*6,10,-11+i*6,15+i%2,D,4)
 }
 function mitt(){
@@ -850,19 +1137,20 @@ function mitt(){
  path([-8,-6,-5,-9,0,-9,5,-6],B,2);
  path([-10,1,-7,-4,-4,-4,6,1],OB,3);
  for(let i=0;i<3;i++)line(-6+i*4,2+i,-3+i*4,-2+i,B,2);
- line(-9,-1,3,5,D,2);line(-6,3,1,6,T,2)
+ line(-9,-1,3,5,D,2);line(-6,3,1,6,R,2)
 }
-function shooter(wind,follow,t){
- let edge=rd((PX-stance)/skaterUnit);
+function shooter(wind,follow,t,index=playingKit(true),id=shooterAt(),preview=false){
+ const k=kits[index],{main:T,fold:TS,light:TT,edge:TD,stripe}=k;
+ let edge=preview?113:rd((PX-stance)/skaterUnit);
  let a=rd(-wind*7+follow*9),high=rd(wind*5-follow*9+sin(t*2.2)*.83);
  sprite(playerArt,stance,PY,skaterUnit,()=>{
    oval(1,26,60,8,'#477ab942');oval(-32,28,23,4,'#33548f78');oval(37,27,21,4,'#33548f7a');
-   // Bent skating stance with white and teal socks.
+   // Bent skating stance with matching socks.
    for(let i of [-1,1])shape(i*2,0,1,i<0,()=>{
      poly([8,-19,33,-27,42,-12,45,-3,40,14,29,20,18,13,19,5,13,-5],D);
      poly([15,-15,32,-24,40,-8,42,-3,38,13,29,16,21,11,23,4,17,-5],TD);
      poly([20,-7,39,-10,41,-3,38,10,26,13,25,5],TS);
-     path([21,-7,30,-6,39,-9],F,5);path([23,2,31,3,39,0],L,3);
+     path([21,-7,30,-6,39,-9],stripe,5);path([23,2,31,3,39,0],index===2?F:stripe,2);
      line(37,5,36,11,T,3);line(26,7,33,8,N,2);
      shape(34,22,1,false,skate)
    });
@@ -881,10 +1169,10 @@ function shooter(wind,follow,t){
    for(let i=0;i<4;i++)line(ex-12+i*3,by+2,ex-11+i*3,by+5,OB);
    if(!wind&&!follow)line(bx-3,6,edge-11,7,'#38628c70',2);
    // Far elbow.
-   sleeve([-16+a,-69+high,-34+a,-61+high,-39+a,-47+high,-30+a,-41+high]);
+   sleeve([-16+a,-69+high,-34+a,-61+high,-39+a,-47+high,-30+a,-41+high],k);
    path([-46+a,-62+high,-50+a,-53+high],TT,3);
-   path([-46+a,-47+high,-38+a,-43+high,-30+a,-42+high],F,6);
-   line(-47+a,-41+high,-33+a,-35+high,N,5);
+   path([-46+a,-47+high,-38+a,-43+high,-30+a,-42+high],stripe,6);
+   line(-47+a,-41+high,-33+a,-35+high,index===2?F:stripe,2);
    shape(-28+a,-35+high,1,true,mitt);
    // Jersey.
    shape(a,high,1,false,()=>{
@@ -893,27 +1181,31 @@ function shooter(wind,follow,t){
     poly([-27,-70,-8,-80,10,-79,27,-76,28,-64,19,-55,21,-40,14,-34,-18,-32,-23,-41,-22,-50,-30,-62],TS);
     poly([-27,-68,-7,-78,10,-78,26,-74,24,-63,17,-55,19,-43,3,-41,-19,-45,-22,-53,-27,-60],T);
     path([-30,-67,-24,-73,-10,-79,9,-79,24,-76,28,-72],TT,3);
-    path([-27,-70,-15,-74,-8,-73,4,-71,17,-76,25,-73],N,4);
-    path([-27,-39,-10,-36,9,-36,22,-39],N,7);
-    path([-27,-38,-11,-35,8,-35,22,-38],F,4);
-    path([-27,-32,-14,-30,12,-30,22,-33],T,2);
-    line(-22,-60,-17,-54,TS,3);line(-20,-47,-13,-43,TS,2);line(10,-42,18,-46,TD,2);
-    // Stitched jersey number.
-    for(let [col,w] of [[N,9],[F,5]]){
-     path([-13,-61,-8,-65,-8,-46],col,w);line(-12,-46,-4,-46,col,w);
-     path([2,-65,14,-65,14,-61,6,-46],col,w)
+    path([-27,-70,-15,-74,-8,-73,4,-71,17,-76,25,-73],k.patch,4);
+    if(index===2){
+      poly([-26,-46,23,-69,23,-62,-26,-39],stripe);
+      line(-25,-36,22,-59,F,2)
+    }else{
+      poly([-27,-42,21,-66,22,-52,-21,-30,-28,-33],stripe);
+      line(-26,-46,21,-70,stripe,2)
     }
-    box(-10,-64,4,4,F);
+    path([-26,-33,-13,-30,13,-31,22,-34],TD+'aa',2);
+    line(-21,-59,-18,-55,TS,2);line(11,-39,18,-43,TS,2);
+    // Shoulder lettering and individual number stay with the player through a role swap.
+    box(-20,-71,33,7,k.fold);backName(k);
+    playerNumber(id,k);
+    box(-13,-40,26,6,index===2?'#f4f1ee':'#16834a');box(-11,-38,3,2,index===2?D:F);
+    box(-6,-38,16,2,index===2?D:F);
     box(-6,-86,23,9,D);box(9,-85,7,7,'#ce7559');box(13,-85,4,4,'#ffb882');
     path([-12,-78,-3,-74,9,-74,20,-79],D,4);
-    shape(6,-91,1,false,helmet)
+    shape(6,-91,1,false,()=>helmet(k))
    });
    // Near arm and glove on the shaft.
    let sx=24+a,sy=-64+high,elx=rd(38+a+wind*5),ely=rd(-44+high-follow*8);
-   sleeve([sx,sy,elx,ely,gx-4,gy]);path([sx-5,sy+5,elx-5,ely+3,gx-4,gy+4],TS,7);
+   sleeve([sx,sy,elx,ely,gx-4,gy],k);path([sx-5,sy+5,elx-5,ely+3,gx-4,gy+4],TS,7);
    path([sx-6,sy-6,sx,sy-9,sx+8,sy-6,sx+12,sy],TT,3);
-   line(sx-3,sy+11,sx+12,sy+2,N,7);line(sx-2,sy+12,sx+14,sy+4,F,5);
-   line(sx+1,sy+18,sx+16,sy+10,N,4);line(elx-6,ely+5,elx+3,ely+7,TD,3);
+   line(sx-1,sy+4,sx+8,sy,k.patch,5);line(sx-2,sy+12,sx+14,sy+4,stripe,5);
+   line(sx+1,sy+18,sx+16,sy+10,index===2?F:stripe,2);line(elx-6,ely+5,elx+3,ely+7,TD,3);
    shape(gx,gy,1,false,mitt)
  })
 }
@@ -963,9 +1255,9 @@ const fill=(id,str)=>{byId(id).textContent=str};
 const icon=(id,name)=>byId(id).querySelector('use').setAttribute('href','#'+name);
 function renderHUD(){
  modeHUD();
- fill('score',goals);fill('best',duel()?shots.length-goals:records[level]);
+ fill('score',points(0));fill('best',duel()?points(1):records[level]);
  fill('shotName',tied()?text.tie.toUpperCase():text.shot+' '+min(10,shots.length+1)+' / 10');
- byId('history').innerHTML=Array.from({length:tied()?11:10},(_,i)=>'<i class="mark '+(i<shots.length?(shots[i]==='goal'?'goal':'miss'):i===shots.length?'current':'')+'"></i>').join('');
+ byId('history').innerHTML=Array.from({length:tied()?11:10},(_,i)=>'<i class="mark '+(i<shots.length?(pointAt(i)===0?'goal':'miss'):i===shots.length?'current':'')+'"></i>').join('');
  label('sound',sound?text.vol:text.unmute);icon('sound',sound?'speaker':'mute')
 }
 function hints(){
@@ -978,6 +1270,7 @@ function applyLang(){
  fill('language',language.toUpperCase());label('language',text.lang);
  label('help',text.help);choices();hints();
  if(mode==='feedback')fill('call',text[flight.result]);
+ if(mode==='break')announceRole();
  if(shots.length)fill('live',scoreInfo());
  fullIcon();renderHUD()
 }
@@ -1023,7 +1316,7 @@ const LEVEL=[{hz:1.4,spd:54,delay:.24,read:.04},{hz:1.96,spd:76,delay:.20,read:.
 function pose(x,lean,drop,t){
  return {x,lean,drop,blockX:lean-28,blockY:-37+drop+sin(t*3.2)*1.6,catchX:lean+30,catchY:-47+drop+sin(t*3.8)*2.2}
 }
-function idlePose(){if(duel())return keeperPose();return pose(skateX,cos(angle)*2.2,1.6+sin(time*3.4)*1.5,time)}
+function idlePose(){if(duel()||soloKeeper())return keeperPose();return pose(skateX,cos(angle)*2.2,1.6+sin(time*3.4)*1.5,time)}
 function react(f,t){
  const a=f.from,skill=LEVEL[f.level],elapsed=max(0,t-skill.delay),x=a.x+clamp(f.x-a.x,-elapsed*skill.spd,elapsed*skill.spd);
  const reach=clamp(elapsed/.22),side=Math.sign(f.x-a.x),low=f.y>-34;
@@ -1065,8 +1358,8 @@ function collide(f,p){
  if(y>=p.blockY&&y<=hy&&abs(x-lerp(p.blockX,hx,clamp((y-p.blockY)/(hy-p.blockY))))<4.8)return 'save';
  return 'goal'
 }
-function charge(){
- if(mode!=='aim'||side==='keep'||(side==='shot'&&!connection.ready))return;
+function charge(bot=false){
+ if(mode!=='aim'||(soloKeeper()&&!bot)||side==='keep'||(side==='shot'&&!connection.ready))return;
  if(side==='shot')send({type:'charge',n:shots.length});
  mode='charge';power=.13;held=0;
  byId('power').hidden=false;byId('tips').hidden=true;initSound();hiss(3100,.17,.12);
@@ -1082,12 +1375,12 @@ function release(){
  pointer=null;touchOrigin=null;
 }
 function makeFlight(x,y,strength){
- return {from:idlePose(),x,y,power:strength,level,start:time,duration:duel()?.79-strength*.38:.72-strength*.415,wind:.09}
+ return {from:idlePose(),x,y,power:strength,level,start:time,duration:soloKeeper()?[1.12,.99,.87][level]-strength*.34:duel()?.79-strength*.38:.72-strength*.415,wind:.09}
 }
 function cancelCharge(){
  if(mode==='charge'&&side!=='keep'){
    if(side==='shot')send({type:'cancel',n:shots.length});
-   mode='aim';endCharge();power=0;held=0}
+   mode='aim';endCharge();power=0;held=0;if(soloKeeper())resetAI()}
  keys.clear();pointer=null;touchOrigin=null;padDrag=null;padsHeld.clear();refreshPads();cv.classList.remove('on')
 }
 function impact(){
@@ -1096,16 +1389,15 @@ function impact(){
    if(time-f.start>7)disconnect(true);
    return
  }
- f.final=duel()?keeperPose(f.remoteFinal||keeper):react(f,f.duration);f.result=collide(f,f.final);
+ f.final=duel()||soloKeeper()?keeperPose(f.remoteFinal||keeper):react(f,f.duration);f.result=collide(f,f.final);
  if(side==='keep')send({type:'impact',n:shots.length,...keeper});
  mode='feedback';after=0;shots.push(f.result);
  if(side==='shot'&&connection.nextReady===shots.length){connection.nextReady=null;connection.ready=true}
  const ok=f.result==='goal';
- if(ok){
-  goals++;if(!duel()&&goals>records[level]){records[level]=goals;save('as-best-'+level,goals)}
- }
+ if(ok)goals++;
+ if(!duel()&&points(0)>records[level]){records[level]=points(0);save(recordKey(level),records[level])}
  renderHUD();resultSound(f.result);
- fill('call',text[f.result]);byId('call').classList.toggle('bad',!ok);byId('call').hidden=false;
+ fill('call',text[f.result]);byId('call').classList.toggle('bad',soloKeeper()?ok:!ok);byId('call').hidden=false;
  fill('live',scoreInfo());
  if(!reduced.matches)for(let i=0;i<(ok?75:15);i++){
   const x=ok?choose([-82,82]):f.x;
@@ -1113,20 +1405,22 @@ function impact(){
  }
 }
 function restart(n=level){
- cancelCharge();closeList();initKeeper();level=n;if(!duel())save('as-level',level);mode='aim';goals=0;shots=[];prior=records[level];
+ cancelCharge();closeList();endCharge();initKeeper();resetAI();byId('call').classList.remove('halftime');level=n;if(!duel())save('as-level',level);mode='aim';goals=0;shots=[];prior=records[level];
  byId('call').hidden=true;flight=null;particles=[];patrolTime=0;angle=.16;skateX=0;aiRead=0;
  aim={x:53,y:-68};renderHUD();fill('live',text.shot+' 1 / 10');tone(495,660,.15,.2,'square')
 }
 function update(dt){
  time+=dt;
- if(duel()&&(mode==='aim'||mode==='charge'||mode==='flight'))steer(dt);
+ if(mode==='break'){breakLeft-=dt;if(breakLeft<=0)endBreak();return}
+ if((duel()||soloKeeper())&&(mode==='aim'||mode==='charge'||mode==='flight'))steer(dt);
  if(mode==='aim'||mode==='charge'){
-  if(side!=='keep'){
-   const arrows=!defends(),key=(code,a)=>Number(keys.has(code)||(arrows&&keys.has(a)));
+  if(soloKeeper())computerShoots(dt);
+  if(canShoot()){
+   const key=(a,b)=>Number(side==='shared'?keys.has(shooterAt()===0?a:b):keys.has(a)||keys.has(b));
    let dx=key('KeyD','ArrowRight')-key('KeyA','ArrowLeft'),dy=key('KeyS','ArrowDown')-key('KeyW','ArrowUp');
    if(dx||dy){aim.x+=dx*dt*117;aim.y+=dy*dt*101;boundAim()}
   }
-  if(!duel()){
+  if(!duel()&&!soloKeeper()){
    const skill=LEVEL[level];patrolTime+=dt;angle+=dt*skill.hz*(1+.16*sin(patrolTime*.9));
    let move=sin(angle)*(33+5*cos(1.47*patrolTime));
    aiRead=lerp(aiRead,mode==='charge'?clamp(aim.x,-77,77)*skill.read:0,clamp(dt*3.2));skateX=clamp(move+aiRead,-54,54)
@@ -1155,8 +1449,7 @@ function update(dt){
      else{
       mode='aim';angle=Math.asin(clamp(flight.final.x/36,-1,1));if(shots.length%2)angle=PI-angle;
       skateX=flight.final.x;aiRead=0;flight=null;power=0;
-      if(duel()){initKeeper();aim={x:53,y:-68}}
-      if(side==='keep')send({type:'ready',n:shots.length})
+      nextShot()
      }
    }
  }
@@ -1199,16 +1492,17 @@ function scene(){
  let t=reduced.matches?0:time,g=mode==='feedback',f=flight,goal=g&&f.result==='goal',charging=mode==='charge',moving=mode==='flight';
  let seconds=moving?time-f.start-f.wind:0,q=moving?clamp(seconds/f.duration):0;
  c=ctx;c.drawImage(world,0,0);crowd(t,goal&&!reduced.matches);
+ if(locker.open)return;
  net(true,goal&&!reduced.matches?Math.exp(-after*5)*sin(after*24):0);
  if(goal){
    const a=clamp(after*2.2);
    puck(C+f.x*(1-.14*a)*unit,base+lerp(f.y,-10,a*a)*unit-abs(sin(10*a))*4,3*unit,false)
  }
  net(false);
- let poseNow=moving&&!duel()?react(f,max(0,seconds)):g?f.final:idlePose();
+ let poseNow=moving&&!duel()&&!soloKeeper()?react(f,max(0,seconds)):g?f.final:idlePose();
  if(g){
    let reset=clamp((after-(goal?.76:.53))/.51);
-   const home=duel()?keeperPose({x:0,v:0,y:0}):pose(clamp(f.final.x,-36,36),0,2,t);
+   const home=duel()||soloKeeper()?keeperPose({x:0,v:0,y:0}):pose(clamp(f.final.x,-36,36),0,2,t);
    poseNow={};for(const k in home)poseNow[k]=lerp(f.final[k],home[k],reset);
  }
  c=ink.getContext('2d');c.clearRect(0,0,W,H);goalie(poseNow);
@@ -1220,8 +1514,8 @@ function scene(){
  let wind=charging?power:moving?f.power*(1-clamp((seconds+f.wind)/f.wind)):0;
  let follow=moving?sin(PI*clamp(seconds/.49)):0;
  shooter(wind,follow,t);
- if(mode==='aim'||charging){
-   if(side!=='keep')guide();
+ if(mode==='aim'||charging||mode==='break'){
+   if(canShoot()&&mode!=='break')guide();
    puck(PX,PY,10*unit,true)
  }else if(moving)drawFlight(f,q);
  else if(g){
@@ -1240,7 +1534,7 @@ function scene(){
 }
 function tick(now){
  const dt=last?clamp((now-last)*.001,0,.05):0;last=now;
- if((!modal.open||online())&&!pair.open&&levels.hidden&&!document.hidden){
+ if(!locker.open&&(!modal.open||online())&&!pair.open&&levels.hidden&&!document.hidden){
   let ms=dt;
   while(ms>.018){update(.016);ms-=.016}
   update(ms);scene()
@@ -1259,25 +1553,27 @@ function openModal(type,n){
  const t=text;
  if(type==='help'&&duel()){
   title=t.help;back=false;accept=t.done;
-  const details=side==='keep'?[t.keepHow,t.roleSave,t.onlineTip]:side==='shot'?[t.shootHow,t.onlineTip]:[t.shootHow,t.keepHow,t.twoHow];
-  body='<p>'+t.rule+'</p><div class="steps">'+details.map((item,i)=>'<p><svg aria-hidden="true"><use href="#'+['cross','bolt','playersIcon'][i]+'"/></svg><span>'+item+'</span></p>').join('')+'</div>'
+  const details=side==='keep'?[t.keepHow,t.roleSave,t.onlineTip]:side==='shot'?[t.shootHow,t.onlineTip]:[t.sharedKeys,t.controlRoles,t.touchRoles];
+  body='<p>'+t.rule+' '+(lineup.change?t.halves:t.fixed)+'</p><div class="steps">'+details.map((item,i)=>'<p><svg aria-hidden="true"><use href="#'+['cross','bolt','playersIcon'][i]+'"/></svg><span>'+item+'</span></p>').join('')+'</div>'
  }else if(type==='end'&&duel()){
-   title=matchResult();body=duelBody();accept=online()?t.rematch:t.again;back=online();modalAction=online()?requestReplay:()=>restart()
+   title=matchResult();body=duelBody();accept=t.again;back=online();modalAction=online()?requestReplay:()=>showSetup('shared',level,true)
  }else if(type==='change'||type==='leave'){
    const leave=type==='leave';
    title=leave?t.endGame:t.restartTitle;body='<p>'+(leave?t.dropText:t.clear)+'</p>';
    accept=leave?t.leave:t.yes;modalAction=leave?()=>disconnect(false):()=>setMode(n)
  }else if(type==='lost'){
-   title=t.lost;body='<p>'+t.lostInfo+'</p>';accept=t.home;back=false
+   title=t.lost;body='<p>'+t.lostInfo+'</p>';accept=t.againLine;back=false;modalAction=()=>showSetup('shared')
+ }else if(type==='help'&&soloKeeper()){
+  title=t.help;body=[t.soloGoal,t.soloMove,t.soloCover,t.how4].map(v=>'<p>'+v+'</p>').join('');accept=t.done;back=false
  }else if(type==='help'){
   title=t.help;body='<p>'+t.how1+'</p><div class="steps">'+['cross','bolt','cup'].map((s,i)=>'<p><svg aria-hidden="true"><use href="#'+s+'"/></svg><span>'+t['how'+(i+2)]+'</span></p>').join('')+'</div>';accept=t.done;back=false
  }else if(type==='end'){
-  title=goals===10?t.perfect:goals>prior?t.record:t.end;
-  body='<div id="summary">'+goals+' / 10</div><p>'+t.levels[level]+' &nbsp; · &nbsp; '+t.best+' &nbsp;<strong>'+records[level]+' / 10</strong></p>';accept=t.again;modalAction=()=>restart();back=false
+  title=points(0)===10?t.perfect:points(0)>prior?t.record:t.end;
+  body='<div id="summary">'+points(0)+' / 10</div><p>'+t.levels[level]+' &nbsp; · &nbsp; '+t.best+' &nbsp;<strong>'+records[level]+' / 10</strong></p>';accept=t.again;modalAction=()=>showSetup('solo');back=false
  }else{
    const change=type==='switch';title=change?t.switchTitle:t.restartTitle;
    body='<p>'+(change?t.switchText+'<strong>'+t.levels[n]+'</strong>'+(language==='fr'?' ?':'?'):(duel()?t.clear:t.restartText))+'</p>';
-   accept=change?t.yes:t.reset;modalAction=()=>restart(n)
+   accept=change?t.yes:t.reset;modalAction=()=>showSetup(side,n)
  }
  fill('title',title);byId('content').innerHTML=body;fill('accept',accept);fill('cancel',type==='end'&&online()?t.leave:t.cancel);byId('cancel').hidden=!back;byId('accept').disabled=false;
  modal.showModal();byId('accept').focus({preventScroll:true});modal.scrollTop=0
@@ -1286,12 +1582,12 @@ function dismiss(confirm){
  if(modalType==='end'&&online()){
    if(confirm)requestReplay();else disconnect(false);return
  }
- let action=modalAction;modalAction=null;modal.close();if(confirm&&action)action();
- if(mode==='end')restart();
- cv.focus({preventScroll:true});last=0
+ let action=modalAction;modalAction=null;modal.close();
+ if((confirm||modalType==='end'||modalType==='lost')&&action)action();
+ if(!locker.open&&!pair.open)cv.focus({preventScroll:true});last=0
 }
 function askReset(n=level){
- if(!shots.length&&mode==='aim')restart(n);else openModal(n===level?'restart':'switch',n)
+ if(!shots.length&&mode==='aim')showSetup(side,n);else openModal(n===level?'restart':'switch',n)
 }
 byId('help').onclick=()=>openModal('help');
 byId('cancel').onclick=()=>dismiss(false);byId('accept').onclick=()=>dismiss(true);
@@ -1347,8 +1643,8 @@ function target(e){
 }
 let previous={x:53,y:-68};
 cv.addEventListener('pointerdown',e=>{
- if(e.button!==0||modal.open||pair.open||!levels.hidden)return;
- if(side==='keep'){
+ if(e.button!==0||modal.open||pair.open||locker.open||!levels.hidden)return;
+ if(side==='keep'||soloKeeper()){
   if(padDrag)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
   const p=worldPoint(e);padDrag={origin:p.y<=base?base-45*unit:p.y};moveGoalie(e);return
  }
@@ -1360,8 +1656,8 @@ cv.addEventListener('pointerdown',e=>{
  target(e);charge()
 });
 cv.addEventListener('pointermove',e=>{
- if(side==='keep'){if(padDrag?.id===e.pointerId)moveGoalie(e);return}
- if(modal.open||!levels.hidden||!['aim','charge'].includes(mode))return;
+ if(side==='keep'||soloKeeper()){if(padDrag?.id===e.pointerId)moveGoalie(e);return}
+ if(modal.open||locker.open||pair.open||!levels.hidden||!['aim','charge'].includes(mode))return;
  if(pointer!==null&&pointer!==e.pointerId)return;
  if(pointer===null&&e.pointerType==='touch')return;
  previous={...aim};target(e)
@@ -1377,7 +1673,7 @@ document.addEventListener('pointerdown',e=>{
  if(!levels.hidden&&!e.target.closest('#levels,#level')){closeList();if(e.target===cv){e.stopPropagation();e.preventDefault()}}
 },true);
 window.addEventListener('keydown',e=>{
- if(e.metaKey||e.ctrlKey||e.altKey||modal.open||pair.open)return;
+ if(e.metaKey||e.ctrlKey||e.altKey||modal.open||pair.open||locker.open)return;
  if(e.key==='Escape'){
    if(!levels.hidden){closeList();byId('level').focus()}else{cancelCharge();fullIcon()}
    return
@@ -1387,12 +1683,12 @@ window.addEventListener('keydown',e=>{
    e.preventDefault();let items=[...byId('levelGroup').querySelectorAll('button')];items[(items.indexOf(document.activeElement)+(e.key==='ArrowUp'?items.length-1:1))%items.length].focus()
   }return
  }
- if(e.code==='Space'&&e.target.closest('button'))return;
+ if(e.code===shootKey()&&e.target.closest('button'))return;
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyA','KeyW','KeyS','KeyD'].includes(e.code)){
   e.preventDefault();cv.focus({preventScroll:true});keys.add(e.code);if(defends())refreshPads()
- }else if(e.code==='Space'&&!e.repeat&&pointer===null){e.preventDefault();charge()}
+ }else if(e.code===shootKey()&&canShoot()&&!e.repeat&&pointer===null){e.preventDefault();charge()}
 });
-window.addEventListener('keyup',e=>{keys.delete(e.code);refreshPads();if(e.code==='Space'&&pointer===null&&!modal.open&&!pair.open&&side!=='keep')release()});
+window.addEventListener('keyup',e=>{keys.delete(e.code);refreshPads();if(e.code===shootKey()&&pointer===null&&!modal.open&&!pair.open&&!locker.open&&canShoot())release()});
 window.addEventListener('blur',cancelCharge);
 document.addEventListener('visibilitychange',()=>{cancelCharge();last=0});
 let resizing=0;
@@ -1404,31 +1700,35 @@ const words={
  rule:'<strong>10 shots.</strong> Each goal earns the shooter a point. The goalie gets a point for every save or miss. At 5–5, the next shot decides the game.',
  shootHow:'<strong>Shooter</strong> · Aim with the mouse or a finger. Hold to charge, then release. You can also aim with WASD and shoot with Space.',
  keepHow:'<strong>Goalie</strong> · Use the arrow keys or the four buttons below the ice. Move left or right, hold Up to reach high or Down to cover the ice. Keep moving until impact.',
- twoHow:'For separate screens, select <strong>2 players</strong>, then <strong>Two devices</strong>. The shooter creates the game. The goalie joins with the code.',
- current:'You are the ',youWin:'You win!',youLose:'You lose',rematch:'Swap roles',waitReplay:'Waiting for the other player to accept the rematch…',swapNote:'Both players can select Swap roles for a rematch.',
- home:'Back to game',make:'Create game',join:'Join',useCode:'Join as goalie with a six-digit code',intro:'The shooter creates the game. The goalie opens this page on a second device and enters the code.',opening:'Creating your game',joining:'Joining the game',ready:'Give the goalie this code',share:'Copy invite link',copied:'Link copied',pairHint:'A direct connection is required. If your network blocks it, play on one screen.',lobbyHint:'Waiting for the goalie. The code lasts five minutes.',failed:'Could not connect. Check the code and network, then try again. You can also play on one screen.',lost:'Connection closed',lostInfo:'The other player left or the connection dropped. Start a new match when you’re ready.',expired:'This code has expired. Create a new game.',newGame:'New game',off:'Play on one screen',roleAim:'Aim and hold to shoot. The goalie cannot see your target.',roleSave:'Drag to move the goalie. Slide up to reach or down to cover the ice.',askJoin:'Enter the code to join as goalie.',pairing:'Connecting',readyShot:'You shoot',readyNet:'You defend',waiting:'Waiting…',onlineTip:'The shooter can see the aiming guide. The goalie only sees the shot after release.',keyHint:'Aim with WASD and hold Space to shoot. Use arrow keys to move the goalie, reach high or cover the ice.'},
+
+ current:'You are the ',youWin:'You win!',youLose:'You lose',rematch:'Swap roles',waitReplay:'Waiting for the other player to accept the rematch…',
+ home:'Back to game',make:'Create game',join:'Join',opening:'Creating your game',joining:'Joining the game',share:'Copy invite link',copied:'Link copied',pairHint:'A direct connection is required. If your network blocks it, play on one screen.',failed:'Could not connect. Check the code and network, then try again. You can also play on one screen.',lost:'Connection closed',lostInfo:'The other player left or the connection dropped. Start a new match when you’re ready.',expired:'This code has expired. Create a new game.',newGame:'New game',off:'Play on one screen',roleAim:'Aim and hold to shoot. The goalie cannot see your target.',roleSave:'Drag to move the goalie. Slide up to reach or down to cover the ice.',pairing:'Connecting',readyShot:'You shoot',readyNet:'You defend',waiting:'Waiting...',onlineTip:'The shooter can see the aiming guide. The goalie only sees the shot after release.',keyHint:'Aim with WASD and hold Space to shoot. Use arrow keys to move the goalie, reach high or cover the ice.'},
  fr:{shooter:'Tireur',keeper:'Gardien',duel:'2 joueurs',shared:'Un écran',network:'Deux appareils',modes:'Mode de jeu',practice:'Solo',tie:'Décisif',wins:' gagne !',gk:'Gardien',shotCue:'Maintenez pour tirer',touchCue:'Visez, maintenez et relâchez',yourShot:'Vous tirez',yourNet:'Vous défendez',endGame:'Quitter la partie',leave:'Quitter',dropText:'La partie se terminera sur les deux appareils.',clear:'Les deux scores seront remis à zéro.',arrows:['Aller à gauche','Aller à droite','Lever les gants','Couvrir le bas du but'],pad:'Commandes du gardien',
  rule:'<strong>10 tirs.</strong> Chaque but donne un point au tireur. Le gardien marque un point à chaque arrêt ou tir manqué. À 5–5, le prochain tir décide du match.',
  shootHow:'<strong>Tireur</strong> · Visez à la souris ou au doigt. Maintenez pour charger le tir, puis relâchez. Au clavier, visez avec WASD ou ZQSD et tirez avec la barre d’espace.',
  keepHow:'<strong>Gardien</strong> · Utilisez les flèches du clavier ou les quatre boutons sous la glace. Déplacez-vous à gauche ou à droite. Maintenez Haut pour lever les gants ou Bas pour couvrir la glace.',
- twoHow:'Pour jouer à distance, choisissez <strong>2 joueurs</strong>, puis <strong>Deux appareils</strong>. Le tireur crée la partie et le gardien la rejoint avec le code.',
- current:'Vous jouez le rôle de ',youWin:'Victoire !',youLose:'Défaite',rematch:'Échanger les rôles',waitReplay:'En attente de la réponse de votre adversaire…',swapNote:'Pour la revanche, les deux joueurs choisissent « Échanger les rôles ».',
- home:'Retour au jeu',make:'Créer la partie',join:'Rejoindre',useCode:'Gardien, saisissez le code à six chiffres',intro:'Le tireur crée la partie. Le gardien ouvre cette page sur un autre appareil et saisit le code.',opening:'Création de la partie',joining:'Connexion à la partie',ready:'Donnez ce code au gardien',share:'Copier le lien',copied:'Lien copié',pairHint:'La connexion se fait en direct. Si votre réseau la bloque, jouez sur un seul écran.',lobbyHint:'En attente du gardien. Le code est valable cinq minutes.',failed:'Connexion impossible. Vérifiez le code et le réseau, puis réessayez. Vous pouvez aussi jouer sur un seul écran.',lost:'Fin de la connexion',lostInfo:'La connexion a été interrompue ou votre adversaire a quitté la partie.',expired:'Ce code a expiré. Créez une nouvelle partie.',newGame:'Nouvelle partie',off:'Jouer sur un écran',roleAim:'Visez et maintenez pour tirer. Le gardien ne voit pas votre cible.',roleSave:'Glissez pour déplacer le gardien. Montez pour lever les gants ou descendez pour couvrir la glace.',askJoin:'Saisissez le code pour jouer comme gardien.',pairing:'Connexion',readyShot:'Vous tirez',readyNet:'Vous défendez',waiting:'Patientez…',onlineTip:'Seul le tireur voit la cible. Le gardien découvre la trajectoire au moment du tir.',keyHint:'Visez avec WASD ou ZQSD. Maintenez la barre d’espace pour tirer. Utilisez les flèches pour déplacer le gardien et couvrir le haut ou le bas du but.'}
+
+ current:'Vous jouez le rôle de ',youWin:'Victoire !',youLose:'Défaite',rematch:'Échanger les rôles',waitReplay:'En attente de la réponse de votre adversaire…',
+ home:'Retour au jeu',make:'Créer la partie',join:'Rejoindre',opening:'Création de la partie',joining:'Connexion à la partie',share:'Copier le lien',copied:'Lien copié',pairHint:'La connexion se fait en direct. Si votre réseau la bloque, jouez sur un seul écran.',failed:'Connexion impossible. Vérifiez le code et le réseau, puis réessayez. Vous pouvez aussi jouer sur un seul écran.',lost:'Fin de la connexion',lostInfo:'La connexion a été interrompue ou votre adversaire a quitté la partie.',expired:'Ce code a expiré. Créez une nouvelle partie.',newGame:'Nouvelle partie',off:'Jouer sur un écran',roleAim:'Visez et maintenez pour tirer. Le gardien ne voit pas votre cible.',roleSave:'Glissez pour déplacer le gardien. Montez pour lever les gants ou descendez pour couvrir la glace.',pairing:'Connexion',readyShot:'Vous tirez',readyNet:'Vous défendez',waiting:'Patientez...',onlineTip:'Seul le tireur voit la cible. Le gardien découvre la trajectoire au moment du tir.',keyHint:'Visez avec WASD ou ZQSD. Maintenez la barre d’espace pour tirer. Utilisez les flèches pour déplacer le gardien et couvrir le haut ou le bas du but.'}
 };
 for(let lang of ['fr','en'])Object.assign(I18N[lang],words[lang]);
 const query=new URLSearchParams(location.search);
 let side=query.get('mode')==='solo'?'solo':'shared';
-const duel=()=>side!=='solo',online=()=>side==='shot'||side==='keep',defends=()=>side==='shared'||side==='keep';
+const duel=()=>side!=='solo',online=()=>side==='shot'||side==='keep',defends=()=>canDefend();
 const padsHeld=new Map(),padButtons=[...byId('goaliePad').querySelectorAll('button')];
 let padDrag=null,keeper={x:0,v:0,y:0},remoteKeeper={x:0,v:0,y:0},connection=null,peerAttempt=null,sendAt=0;
-function tied(){return duel()&&shots.length>=10&&shots.slice(0,10).filter(x=>x==='goal').length===5}
+function tied(){return duel()&&shots.length>=10&&shots.slice(0,10).filter((_,i)=>pointAt(i)===0).length===5}
 function finished(){return shots.length>=(tied()?11:10)}
-function winner(){return goals>shots.length-goals?'shot':'keep'}
+function winner(){return points(0)>points(1)?0:1}
 function keeperPose(k=keeper){
  let high=max(0,-k.y),low=max(0,k.y),lean=k.v*.023;
  return {x:k.x,lean,drop:low*11-high*13,blockX:lean-28-4*high+3*low,blockY:-39-38*high+20*low,catchX:lean+30+4*high-2*low,catchY:-45-33*high+26*low}
 }
-function heldKey(key){return keys.has(key)||[...padsHeld.values()].includes(key)}
+function heldKey(key){
+ if([...padsHeld.values()].includes(key))return true;
+ if(side==='shared')return keys.has(shooterAt()===0?key:otherKey[key]);
+ return keys.has(key)||keys.has(otherKey[key])
+}
 function steer(dt){
  if(side==='shot'){
    const r=remoteKeeper;
@@ -1476,24 +1776,28 @@ function controls(){
 }
 function scoreInfo(){
  const outcome=shots.length?text[shots.at(-1)]+' ':'';
- return outcome+(duel()?text.shooter+' '+goals+'. '+text.keeper+' '+(shots.length-goals):text.goals+' '+goals)+' · '+(tied()?text.tie:text.shot+' '+min(shots.length+1,10)+' / 10')
+ return outcome+(duel()?playerLabel(0)+' '+points(0)+'. '+playerLabel(1)+' '+points(1):(soloKeeper()?text.goalieScore:text.goals)+' '+points(0))+' · '+(tied()?text.tie:text.shot+' '+min(shots.length+1,10)+' / 10')
 }
 function modeHUD(){
  for(const role of ['solo','shared','keep','shot'])document.body.classList.toggle(role,role===side);
- document.body.classList.toggle('duel',duel());
+ document.body.classList.toggle('duel',duel()||soloKeeper());
+ document.body.classList.toggle('keep',side==='keep'||soloKeeper());
+ document.body.classList.toggle('practiceNet',soloKeeper());
  const t=text;
- fill('goalsLabel',duel()?t.shooter.toUpperCase():t.goals);
- fill('bestLabel',duel()?t.keeper.toUpperCase():t.best);
+ fill('goalsLabel',duel()?playerLabel(0).toUpperCase():soloKeeper()?t.goalieScore:t.goals);
+ fill('bestLabel',duel()?playerLabel(1).toUpperCase():t.best);
  const code=side==='shared'?t.duel:online()?t.network:t.levels[level];
  fill('levelName',code);label('level',t.modes+' · '+code);
- fill('resetLabel',online()?t.leave:t.reset);label('reset',online()?t.endGame:t.reset);
- fill('shooterLabel',side==='shot'?t.yourShot:useTouch?t.touchCue:t.shotCue);
- fill('keeperLabel',side==='keep'?t.yourNet:t.gk);
+ fill('resetLabel',online()?t.leave:t.againLine);label('reset',online()?t.endGame:t.choose);
+ const shooter=shooterAt();
+ const shotHint=side==='shot'?(connection?.ready?t.yourShot:t.waiting):useTouch?t.touchCue:controlHint(shooter,true);
+ fill('shooterLabel',side==='shared'?(language==='fr'?'J':'P')+(shooter+1)+' · '+shotHint:shotHint);
+ fill('keeperLabel',side==='keep'||soloKeeper()?t.yourNet:(language==='fr'?'J':'P')+(2-shooter)+' · '+(useTouch?t.gk:shooter===1?'WASD':t.arrowsName));
  for(let i=0;i<4;i++){padButtons[i].title=t.arrows[i];padButtons[i].setAttribute('aria-label',t.arrows[i])}
  byId('goaliePad').setAttribute('aria-label',t.pad);
- const dest=duel()?byId('shooterCue'):byId('tips').parentElement;
+ const dest=duel()||soloKeeper()?byId('shooterCue'):byId('tips').parentElement;
  if(byId('power').parentElement!==dest)dest.append(byId('power'));
- const hint=side==='keep'?t.roleSave:side==='shot'?t.roleAim:duel()?t.keyHint:t.net;
+ const hint=side==='keep'||soloKeeper()?t.roleSave:side==='shot'?t.roleAim:duel()?t.sharedKeys.replace(/<[^>]+>/g,''):t.net;
  fill('controls',hint);cv.setAttribute('aria-label',hint);
  for(const el of byId('levelGroup').querySelectorAll('button')){
   let n=el.dataset.n;
@@ -1507,21 +1811,20 @@ function choices(){
  g.innerHTML=option('shared',t.duel+' · '+t.shared)+option('network',t.network)+'<span id="groupLabel">'+t.practice+'</span>'+t.levels.map((v,i)=>option(i,v)).join('')
 }
 function setMode(value){
- if(value==='network'){openPair();return}
- side=value==='shared'?'shared':'solo';restart(duel()?level:Number(value));hints()
+ if(value==='network'){showSetup('shared');openPair();return}
+ showSetup(value==='shared'?'shared':'solo',value==='shared'?level:Number(value))
 }
 function requestMode(n){
  if(online()){openModal('leave');return}
- if((n==='shared'&&side==='shared')||(!duel()&&n===String(level)))return;
  if(shots.length||mode!=='aim')openModal('change',n);
  else setMode(n)
 }
 function matchResult(){
- if(!online())return language==='fr'?(winner()==='shot'?'Le tireur gagne !':'Le gardien gagne !'):(winner()==='shot'?text.shooter:text.keeper)+text.wins;
- return winner()===side?text.youWin:text.youLose
+ if(!online())return playerName(winner())+text.wins;
+ return winner()===seat()?text.youWin:text.youLose
 }
 function duelBody(){
- return '<div id="summary"><span style="color:#6afadd">'+goals+'</span> – <span style="color:#ff8495">'+(shots.length-goals)+'</span></div><p>'+text.shooter+' · '+text.keeper+'</p>'+(online()?'<p id="replayInfo">'+text.swapNote+'</p>':'')
+ return '<div id="summary"><span style="color:#6afadd">'+points(0)+'</span> – <span style="color:#ff8495">'+points(1)+'</span></div><p>'+playerLabel(0)+' · '+playerLabel(1)+'</p>'+(online()?'<p id="replayInfo">'+text.swapNote+'</p>':'')
 }
 function roleToast(){
  byId('call').classList.toggle('bad',false);byId('call').hidden=false;
@@ -1530,8 +1833,275 @@ function roleToast(){
  setTimeout(()=>{if(match===connection&&mode!=='feedback')byId('call').hidden=true},1700)
 }
 
+// Player identities and input schemes are stable. "side" tracks the local device's current role.
+function storedKit(i){const v=read('as-uniform-'+i);return /^[012]$/.test(v)?Number(v):i}
+let lineup={kits:[storedKit(0),storedKit(1)],first:0,change:true};
+let aiDelay=1.9,aiWind=0,aiTarget=null,breakLeft=0;
+const seat=()=>connection?.host===false?1:0;
+const soloKeeper=()=>side==='solo'&&lineup.first===1;
+const canDefend=()=>side==='shared'||side==='keep'||soloKeeper();
+const canShoot=()=>side!=='keep'&&!soloKeeper();
+function shooterAt(n=mode==='feedback'?shots.length-1:shots.length){
+ return duel()&&lineup.change&&n>=5?1-lineup.first:lineup.first
+}
+function playingKit(skater){return lineup.kits[skater?shooterAt():1-shooterAt()]}
+function pointAt(i){return shots[i]==='goal'?shooterAt(i):1-shooterAt(i)}
+function points(i){return shots.reduce((s,res,j)=>s+Number(pointAt(j)===i),0)}
+const playerName=i=>text.player+' '+(i+1);
+function playerLabel(i){
+ if(!online())return playerName(i);
+ return i===seat()?text.you:text.rival
+}
+function recordKey(n){return (soloKeeper()?'as-goalie-best-':'as-best-')+n}
+function readRecords(){records=[0,1,2].map(i=>clamp(parseInt(read(recordKey(i)))||0,0,10))}
+const shootKey=()=>side==='shared'&&shooterAt()===1?'Enter':'Space';
+const otherKey={ArrowLeft:'KeyA',ArrowRight:'KeyD',ArrowUp:'KeyW',ArrowDown:'KeyS'};
+function controlHint(i,shooting){
+ if(online())return i===seat()?(shooting?text.aimHint:text.saveHint):text.remote;
+ if(side==='solo'&&i===1)return text.levels[level];
+ if(useTouch)return shooting?text.aimHint:text.saveHint;
+ return i===0?'WASD'+(shooting?' + '+text.space:''):text.arrowsName+(shooting?' + '+text.enter:'')
+}
+function resetAI(){aiDelay=1.6;aiWind=0;aiTarget=null}
+function computerShoots(dt){
+ if(mode==='aim'){
+  aiDelay-=dt;if(aiDelay>0)return;
+  const fast=level===2,speed=[.35,.58,.81][level]+Math.random()*.16;
+  // Commit to a target before winding up. There is no tracking the keeper after this.
+  const direction=Math.random()<.5?-1:1;
+  let x=direction*(3+Math.random()*[62,70,71][level]);
+  if(fast&&Math.random()<.68)x=direction*(44+Math.random()*28);
+  if(Math.random()<[.12,.075,.04][level])x=direction*(79+Math.random()*13);
+  aiTarget={x,y:-10-Math.random()*(fast?75:68)};
+  aim={...aiTarget};aiWind=(speed-.13)/1.275;
+  charge(true)
+ }else if(mode==='charge'&&held>=aiWind){aim={...aiTarget};release()}
+}
+function announceRole(){
+ const role=online()?(side==='shot'?text.yourShot:text.yourNet):playerName(shooterAt())+' '+text.shoots;
+ fill('call',text.switchNow.toUpperCase()+' · '+role.toUpperCase());
+ fill('live',text.switchNow+'. '+role);
+ byId('call').classList.remove('bad');byId('call').classList.add('halftime');byId('call').hidden=false
+}
+function nextShot(){
+ const change=duel()&&lineup.change&&shots.length===5;
+ if(change&&online()){
+  side=seat()===shooterAt()?'shot':'keep';
+  connection.ready=false;connection.nextReady=null
+ }
+ if(duel()||soloKeeper()){cancelCharge();initKeeper();aim={x:53,y:-68}}
+ resetAI();mode=change?'break':'aim';
+ renderHUD();hints();
+ if(change){breakLeft=2.35;announceRole();tone(600,920,.19,.22,'triangle')}
+ else if(side==='keep')send({type:'ready',n:shots.length})
+ else if(side==='shot'&&!connection.ready)send({type:'checkReady',n:shots.length})
+}
+function endBreak(){
+ mode='aim';byId('call').hidden=true;byId('call').classList.remove('halftime');
+ if(side==='keep')send({type:'ready',n:shots.length})
+ else if(side==='shot'&&!connection.ready)send({type:'checkReady',n:shots.length})
+}
+
+const locker=byId('locker');
+const wardrobeWords={
+ en:{
+  player:'Player',you:'You',rival:'Rival',computer:'CPU',space:'Space',enter:'Enter',arrowsName:'Arrows',
+  kitNames:['Home · Red','Away · White','Third · Black'],jersey:'Jersey',swap:'Swap roles',switchLabel:'Switch roles after 5 shots',switchNow:'Role switch',shoots:'shoots',
+  play:'Play',choose:'Choose roles & jerseys',invite:'Either player can create the game. Choose roles and jerseys together once connected.',joinCode:'Enter the six-digit code',give:'Share this code with the other player',wait:'Waiting for the other player. Your code is valid for five minutes.',
+  linked:'Connected',readyNow:'Ready',waitingReady:'Ready · Undo',otherReady:'Ready',remote:'Other device',aimHint:'Hold and release',saveHint:'Move and block',
+  goalieScore:'POINTS',soloGoal:'Stop the computer’s 10 shots. You get a point for every save or miss.',soloMove:'Move with the arrows, WASD or the four buttons. You can also drag the goalie on the ice.',soloCover:'Raise both gloves to cover high shots or drop to your knees to block low shots.',
+  sharedKeys:'<strong>Player 1</strong> uses WASD and shoots with Space. <strong>Player 2</strong> uses the arrows and shoots with Enter. The keys stay with the player.',
+  controlRoles:'Aim with your movement keys. Hold your shooting key, then release. The goalie moves left or right and reaches up or drops down.',
+  touchRoles:'<strong>Touch or mouse</strong> · Aim, hold and release to shoot. The goalie can use the four buttons at the bottom.',
+  onlineHow:'Create a game on either device. Enter the code on the other device, choose your jerseys and starting roles, then both press Ready.',
+  swapReady:'Choose roles and jerseys again for the next game.',againLine:'Line-up',halves:'Swap roles after shot 5. Your points and jersey follow you.',fixed:'Keep the same roles for all 10 shots.',netCue:'Drag on the ice or use movement keys to defend.',firstLabel:'First shooter',playingAs:'You play as',backChoose:'Choose again',pairFail:'Return to one screen',block:'Block',openSetup:'Set up game'
+ },
+ fr:{
+  player:'Joueur',you:'Vous',rival:'Adversaire',computer:'Ordi',space:'Espace',enter:'Entrée',arrowsName:'Flèches',
+  kitNames:['Domicile · Rouge','Extérieur · Blanc','Third · Noir'],jersey:'Maillot',swap:'Échanger les rôles',switchLabel:'Échanger les rôles après 5 tirs',switchNow:'Changement',shoots:'tire',
+  play:'Jouer',choose:'Rôles et maillots',invite:'Chaque joueur peut créer la partie. Choisissez vos rôles et vos maillots une fois connectés.',joinCode:'Saisissez le code à six chiffres',give:'Transmettez ce code à l’autre joueur',wait:'En attente de l’autre joueur. Le code est valable cinq minutes.',
+  linked:'Connectés',readyNow:'Prêt',waitingReady:'Prêt · Annuler',otherReady:'Prêt',remote:'Autre appareil',aimHint:'Maintenir et relâcher',saveHint:'Bouger et bloquer',
+  goalieScore:'POINTS',soloGoal:'Défendez votre but sur les 10 tirs de l’ordinateur. Vous marquez un point par arrêt ou tir manqué.',soloMove:'Déplacez-vous avec les flèches, WASD, ZQSD ou les quatre boutons. Vous pouvez aussi glisser sur la glace.',soloCover:'Levez les gants pour les tirs en hauteur ou mettez-vous à genoux pour couvrir le bas du but.',
+  sharedKeys:'<strong>Joueur 1</strong> se déplace avec WASD ou ZQSD et tire avec Espace. <strong>Joueur 2</strong> utilise les flèches et tire avec Entrée. Chacun garde ses touches.',
+  controlRoles:'Visez avec les touches de déplacement. Maintenez la touche de tir, puis relâchez. Le gardien se déplace à gauche ou à droite, lève les gants ou couvre le bas.',
+  touchRoles:'<strong>Écran tactile ou souris</strong> · Visez, maintenez et relâchez pour tirer. Le gardien dispose de quatre boutons en bas.',
+  onlineHow:'Créez la partie sur un appareil. Saisissez le code sur l’autre, choisissez vos maillots et vos rôles, puis appuyez tous les deux sur « Prêt ».',
+  swapReady:'Choisissez à nouveau vos rôles et vos maillots pour la revanche.',againLine:'Vestiaire',halves:'Les rôles changent après le 5ᵉ tir. Chaque joueur garde ses points et son maillot.',fixed:'Les rôles restent les mêmes pour les 10 tirs.',netCue:'Glissez sur la glace ou utilisez les touches de déplacement pour défendre.',firstLabel:'Premier tireur',playingAs:'Vous jouez comme',backChoose:'Choisir à nouveau',pairFail:'Retour sur un écran',block:'Défendre',openSetup:'Préparer la partie'
+ }
+};
+for(const key of ['en','fr']){
+ const a=wardrobeWords[key];
+ Object.assign(I18N[key],a,{intro:a.invite,useCode:a.joinCode,ready:a.give,lobbyHint:a.wait,twoHow:a.onlineHow,swapNote:a.swapReady,askJoin:a.joinCode})
+}
+let selections={kits:[...lineup.kits],first:0,change:true,level,kind:'shared'};
+function drawPreview(i,shot,idx){
+ // Reuse the actual animated jersey, equipment and number in the dressing room.
+ const prev=c,cv=byId('portrait'+i),pc=cv.getContext('2d');
+ pc.imageSmoothingEnabled=false;pc.clearRect(0,0,184,154);
+ c=pc;
+ if(shot)shooter(0,0,0,idx,i,true);
+ else goalie(keeperPose({x:0,y:0,v:0}),idx);
+ pc.clearRect(0,0,184,154);
+ if(shot)pc.drawImage(playerArt,14,6,184,151,0,2,184,151);
+ else pc.drawImage(keeperArt,33,42,94,88,8,0,168,154);
+ c=prev
+}
+function changePreview(){
+ const t=text,s=selections,net=s.kind==='network',solo=s.kind==='solo',active=net&&connection?.checks;
+ fill('lockerLang',language.toUpperCase());label('lockerLang',t.lang);
+ fill('sharedTab',t.shared);fill('netTab',t.network);fill('soloTab',t.practice);
+ byId('linked').hidden=!net;byId('gameTabs').hidden=net;
+ fill('linkStatus',t.linked);fill('exitRoom',t.leave);
+ for(const b of locker.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===s.kind));
+ for(let i=0;i<2;i++){
+  const mine=i===seat(),shot=i===s.first;
+  const name=net?(mine?t.you:t.rival):solo?(i===0?t.you:t.computer):playerName(i);
+  const role=shot?t.shooter:t.keeper;
+  const hint=net?(active?.[i]?t.otherReady:mine?(shot?t.aimHint:t.saveHint):t.remote):solo&&i===1?t.levels[s.level]:useTouch?(shot?t.aimHint:t.saveHint):i===0?'WASD'+(shot?' + '+t.space:''):t.arrowsName+(shot?' + '+t.enter:'');
+  fill('name'+i,name);fill('role'+i,role);fill('keys'+i,hint);
+  label('flip'+i,name+' · '+role+' · '+t.swap);
+  const group=byId('kits'+i);group.setAttribute('aria-label',name+' · '+t.jersey);
+  for(const b of group.querySelectorAll('[data-kit]')){
+   const n=+b.dataset.kit;
+   b.disabled=net&&!mine;b.setAttribute('aria-pressed',String(n===s.kits[i]));
+   b.title=t.kitNames[n];b.setAttribute('aria-label',name+' · '+t.kitNames[n])
+  }
+  fill('kitName'+i,t.kitNames[s.kits[i]]);
+  drawPreview(i,shot,s.kits[i])
+ }
+ label('flip',t.swap);
+ const switcher=byId('switchPlay');
+ switcher.checked=s.change;byId('halfToggle').hidden=solo;fill('switchText',t.switchLabel);
+ const levels=byId('practiceLevel');levels.hidden=!solo;levels.setAttribute('aria-label',t.level);
+ for(const b of levels.querySelectorAll('[data-skill]')){b.textContent=t.levels[Number(b.dataset.skill)];b.setAttribute('aria-pressed',String(s.level===+b.dataset.skill))}
+ const already=!!active?.[seat()];
+ fill('playTitle',net?(already?t.waitingReady:t.readyNow):t.play);byId('playNow').dataset.ready=String(already);
+ byId('playNow').disabled=!!(net&&!connection?.synced);
+ fill('lineupStatus',[0,1].map(i=>byId('name'+i).textContent+' · '+byId('role'+i).textContent+' · '+t.kitNames[s.kits[i]]).join('. '));
+}
+function changeLineup(type,value,who=seat()){
+ if(selections.kind==='network'){
+  if(!connection||!connection.synced)return;
+  if(connection.host)editRoster(0,type,value);
+  else send({type:'pick',field:type,value,version:connection.version});
+  if(type==='change')byId('switchPlay').checked=selections.change;
+  return
+ }
+ if(type==='kit')selections.kits[who]=value;
+ else selections[type]=value;
+ changePreview()
+}
+function showSetup(kind='shared',n=level,swap=false){
+ cancelCharge();closeList();
+ if(modal.open)modal.close();
+ if(pair.open)pair.close();
+ selections={kits:[...lineup.kits],first:swap?1-lineup.first:lineup.first,change:lineup.change,kind,level:n};
+ if(!locker.open){locker.showModal();byId('lockerTitle').focus({preventScroll:true})}
+ locker.scrollTop=0;document.body.classList.add('selecting');
+ changePreview();scene()
+}
+function closeLocker(){
+ if(locker.open)locker.close();
+ document.body.classList.remove('selecting')
+}
+function beginGame(){
+ const s=selections;
+ lineup={kits:[...s.kits],first:s.first,change:s.change};
+ const net=s.kind==='network';
+ if(net){
+  save('as-network-jersey',String(s.kits[seat()]));
+  connection.choosing=false;connection.ready=false;connection.nextReady=null;
+  side=seat()===s.first?'shot':'keep'
+ }else{
+  for(let i=0;i<2;i++)save('as-uniform-'+i,String(s.kits[i]));
+  side=s.kind
+ }
+ closeLocker();readRecords();
+ if(net)startOnline();
+ else{restart(s.level);hints();last=0;cv.focus({preventScroll:true})}
+ scene()
+}
+function bindLocker(){
+ for(const b of locker.querySelectorAll('[data-kit]')){
+  shirt(b.querySelector('canvas'),+b.dataset.kit);
+  b.onclick=()=>changeLineup('kit',+b.dataset.kit,+b.parentElement.id.slice(-1))
+ }
+ for(const id of ['flip','flip0','flip1'])byId(id).onclick=()=>changeLineup('first',1-selections.first);
+ for(const b of locker.querySelectorAll('[data-skill]'))b.onclick=()=>changeLineup('level',+b.dataset.skill);
+ byId('switchPlay').onchange=e=>changeLineup('change',e.target.checked);
+ byId('lockerLang').onclick=()=>{byId('language').onclick();changePreview()};
+ byId('playNow').onclick=()=>{
+  initSound();
+  if(selections.kind==='network'){changeLineup('ready',!connection.checks[seat()]);return}
+  beginGame()
+ };
+ byId('exitRoom').onclick=()=>disconnect(false);
+ locker.addEventListener('cancel',e=>{e.preventDefault();if(connection)disconnect(false)});
+ for(const b of locker.querySelectorAll('[data-tab]'))b.onclick=()=>{
+  if(b.dataset.tab==='network'){openPair();return}
+  selections.kind=b.dataset.tab;changePreview()
+ }
+}
+
+// The creator coordinates two ready flags. Neither device has a privileged playing role.
+function preferredKit(fallback){
+ const n=read('as-network-jersey');
+ return /^[012]$/.test(n)?Number(n):fallback
+}
+function startLobby(s,replay=false){
+ s.choosing=true;s.checks=[false,false];s.version=0;s.synced=false;
+ // Set a provisional role solely to keep the existing disconnect / leave controls available.
+ side=s.host?'shot':'keep';
+ showSetup('network',level,replay);
+ if(!replay){
+  selections.first=0;selections.kits=[0,1];
+  selections.kits[seat()]=preferredKit(seat())
+ }
+ changePreview();
+ if(!s.host)send({type:'arrived',kit:selections.kits[1]})
+}
+function publishRoster(){
+ const s=connection;
+ const play=s.checks.every(Boolean);
+ send({type:'roster',kits:[...selections.kits],first:selections.first,change:selections.change,checks:[...s.checks],version:s.version});
+ if(play)beginGame();else changePreview()
+}
+const validKit=v=>Number.isInteger(v)&&v>=0&&v<=2;
+function editRoster(i,field,value){
+ const s=connection;
+ if(!s?.choosing||!s.synced)return;
+ if(field==='ready'&&typeof value==='boolean')s.checks[i]=value;
+ else if(field==='kit'&&validKit(value)){
+  if(selections.kits[i]!==value){
+   s.checks[i]=false;selections.kits[i]=value;s.version++
+  }
+ }else if((field==='first'&&(value===0||value===1))||(field==='change'&&typeof value==='boolean')){
+  if(selections[field]!==value){
+   selections[field]=value;s.checks=[false,false];s.version++
+  }
+ }else return;
+ publishRoster()
+}
+function lobbyMessage(s,m){
+ if(s.host){
+  if(m.type==='arrived'&&!s.synced&&validKit(m.kit)){
+   selections.kits[1]=m.kit;s.synced=true;publishRoster()
+  }else if(m.type==='pick'&&s.synced){
+   if(m.field==='ready'&&m.version!==s.version){publishRoster();return}
+   editRoster(1,m.field,m.value)
+  }
+ }else if(m.type==='roster'&&Number.isSafeInteger(m.version)&&m.version>=s.version&&
+  Array.isArray(m.kits)&&m.kits.length===2&&m.kits.every(validKit)&&
+  Array.isArray(m.checks)&&m.checks.length===2&&m.checks.every(v=>typeof v==='boolean')&&
+  (m.first===0||m.first===1)&&typeof m.change==='boolean'){
+   s.synced=true;s.version=m.version;s.checks=[...m.checks];
+   selections.kits=[...m.kits];selections.first=m.first;selections.change=m.change;
+   if(s.checks.every(Boolean))beginGame();else changePreview()
+ }
+}
+
 // Two-device play only. Signalling matches a random code. Gameplay uses one direct data channel.
-const pair=byId('pair'),roomPrefix='alpine-shootout-fj-3-',invite=/^#join=([0-9]{6})$/.exec(location.hash);
+const pair=byId('pair'),roomPrefix='alpine-shootout-fj-4-',invite=/^#join=([0-9]{6})$/.exec(location.hash);
 let libraryReady=null;
 // A second window of the same browser can talk directly, even on a network that
 // blocks WebRTC. Other devices use PeerJS signalling and a direct RTCDataChannel.
@@ -1609,8 +2179,8 @@ function cancelPair(error){
 function disconnect(lost){
  if(!connection)return;
  const active=connection;connection=null;side='shared';destroySession(active);
- if(modal.open)modal.close();restart();hints();
- if(lost)openModal('lost')
+ if(modal.open)modal.close();closeLocker();restart();hints();
+ if(lost)openModal('lost');else showSetup('shared')
 }
 function send(data){
  const s=connection;
@@ -1626,8 +2196,8 @@ function requestReplay(){
 function checkReplay(){
  const s=connection;
  if(!s||!s.wants||!s.other||mode!=='end')return;
- s.wants=s.other=s.ready=false;s.round++;side=side==='shot'?'keep':'shot';
- if(modal.open)modal.close();startOnline()
+ s.wants=s.other=s.ready=false;s.round++;
+ if(modal.open)modal.close();startLobby(s,true)
 }
 function startOnline(){
  restart();hints();roleToast();last=0;
@@ -1642,16 +2212,18 @@ function onlineMessage(o){
  if(o.type==='leave'){disconnect(true);return}
  if(o.type==='ping'){send({type:'pong'});return}
  if(o.type==='pong')return;
+ if(s.choosing){lobbyMessage(s,o);return}
  const goodPose=()=>Number.isFinite(o.x)&&abs(o.x)<=63&&Number.isFinite(o.v)&&abs(o.v)<=176&&Number.isFinite(o.y)&&abs(o.y)<=1;
  if(side==='shot'){
   if(o.type==='move'&&goodPose()){remoteKeeper={x:o.x,v:o.v,y:o.y};return}
   if(o.type==='ready'&&o.n===shots.length+1&&mode==='flight'){s.nextReady=o.n;return}
   if(o.n!==shots.length)return;
-  if(o.type==='ready'){s.ready=true;return}
+  if(o.type==='ready'&&mode!=='flight'&&mode!=='charge'){s.ready=true;hints();return}
   if(o.type==='impact'&&mode==='flight'&&!flight.remoteFinal&&goodPose()){
     flight.remoteFinal={x:o.x,v:o.v,y:o.y}
   }
  }else if(side==='keep'&&o.n===shots.length){
+  if(o.type==='checkReady'&&mode==='aim'){send({type:'ready',n:shots.length});return}
   if(o.type==='charge'&&mode==='aim'){
    held=0;power=.13;mode='charge'
   }else if(o.type==='cancel'&&mode==='charge'){
@@ -1669,7 +2241,7 @@ function joined(s){
   if(s!==connection)return;
   if(Date.now()-s.last>25000)disconnect(true);else send({type:'ping'})
  },3500);
- startOnline()
+ startLobby(s)
 }
 function watchConnection(s,link){
  if(s!==peerAttempt||s.link){link.close();return}
@@ -1683,13 +2255,13 @@ function watchConnection(s,link){
  link.on('error',ended);link.on('close',ended);
  link.on('open',()=>{
    if(s!==peerAttempt)return;
-   if(!s.host)link.send({type:'hello',protocol:3})
+   if(!s.host)link.send({type:'hello',protocol:4})
  });
  link.on('data',o=>{
   if(s===connection){onlineMessage(o);return}
-  if(s!==peerAttempt||!o||o.protocol!==3)return;
+  if(s!==peerAttempt||!o||o.protocol!==4)return;
   if(s.host&&o.type==='hello'){
-    link.send({type:'welcome',protocol:3});joined(s)
+    link.send({type:'welcome',protocol:4});joined(s)
   }else if(!s.host&&o.type==='welcome')joined(s)
  })
 }
@@ -1727,29 +2299,30 @@ async function pairUp(code){
 function connectMenu(){
  byId('pairExit').onclick=()=>{
   const failed=!byId('pairError').hidden;
-  cancelPair();if(failed&&side!=='shared')setMode('shared')
+  cancelPair();if(failed||!locker.open)showSetup('shared')
  };
- pair.addEventListener('cancel',e=>{e.preventDefault();cancelPair()});
+ pair.addEventListener('cancel',e=>{e.preventDefault();byId('pairExit').click()});
  byId('pairCreate').onclick=()=>pairUp();
  byId('pairForm').onsubmit=e=>{
    e.preventDefault();let code=byId('pairInput').value.trim();if(/^[0-9]{6}$/.test(code))pairUp(code)
  };
  byId('copyInvite').onclick=async()=>{
   if(!peerAttempt)return;
-  const url=new URL(location.href);url.search='';url.hash='join='+peerAttempt.code;
+  const url=new URL(location.href);url.search='?lang='+language;url.hash='join='+peerAttempt.code;
   try{await navigator.clipboard.writeText(url.href);fill('copyInvite',text.copied)}catch(e){byId('pairChoice').hidden=true}
  };
  window.addEventListener('pagehide',()=>{
   if(peerAttempt)cancelPair();
   if(connection){send({type:'leave'});disconnect(false)}
  });
+ showSetup(side);
  if(invite||query.get('mode')==='online'){
   openPair(invite?.[1]||'');
   if(invite)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  }
 }
 
-controls();applyLang();layout();scene();connectMenu();requestAnimationFrame(tick);
+controls();applyLang();layout();bindLocker();connectMenu();requestAnimationFrame(tick);
 })();
 </script>
 </body>
