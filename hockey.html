@@ -303,9 +303,9 @@ dialog button{min-height:45px;padding:0 17px;font:16px Jumbo,monospace}
 #locker #flip{position:absolute;left:50%;top:calc(var(--roles) * .5);translate:-50% -50%;width:calc(var(--spacer) - 12px);min-width:0;height:clamp(43px,6dvh,56px);color:var(--gold)}
 #locker #flip svg{width:50%;height:60%}
 .portrait{image-rendering:pixelated;width:auto;max-width:125%;height:var(--figure);object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px #193e684d)}
-.kitFrame{width:100%;max-width:calc(var(--kit)*3.45 + 42px);filter:drop-shadow(0 4px 0 #1d1b39)}
+.kitFrame{width:100%;max-width:calc(var(--kit)*4.6 + 42px);filter:drop-shadow(0 4px 0 #1d1b39)}
 .kitTray{padding:clamp(8px,1.15dvh,12px) 9px 9px}
-.uniforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.uniforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 #locker [data-kit]{display:flex;position:relative;background:#30345d;min-width:0;border:3px solid #4b5286;height:var(--kit);padding:3px}
 #locker [data-kit]:not(:disabled):hover{background:#525889}
 #locker [data-kit]:disabled{cursor:default;opacity:1}
@@ -498,6 +498,7 @@ body.duel:not(.practiceNet) .mark:is(.miss,.goal):after,body.duel:not(.practiceN
       <button data-kit="0"><canvas aria-hidden="true"></canvas></button>
       <button data-kit="1"><canvas aria-hidden="true"></canvas></button>
       <button data-kit="2"><canvas aria-hidden="true"></canvas></button>
+       <button data-kit="3"><canvas aria-hidden="true"></canvas></button>
     </div>
     <div class="uniformName" id="kitName0"></div>
   </div></div>
@@ -510,6 +511,7 @@ body.duel:not(.practiceNet) .mark:is(.miss,.goal):after,body.duel:not(.practiceN
       <button data-kit="0"><canvas aria-hidden="true"></canvas></button>
       <button data-kit="1"><canvas aria-hidden="true"></canvas></button>
       <button data-kit="2"><canvas aria-hidden="true"></canvas></button>
+       <button data-kit="3"><canvas aria-hidden="true"></canvas></button>
     </div>
     <div class="uniformName" id="kitName1"></div>
   </div></div>
@@ -890,12 +892,13 @@ function buildWorld(){
  layer(keeperArt,160,139);layer(playerArt,235,161);layer(ink);c=ctx
 }
 
-// Three original pixel uniforms, based on the LHC 2026/27 home, away and third kits.
+// Four original pixel uniforms, based on the LHC 2026/27 home, away and third kits.
 // The left-to-right diagonal reverses between the jersey front and back.
 const kits=[
  {main:'#e41939',edge:'#720c30',fold:'#b20f30',light:'#ff5262',stripe:'#fff9ef',ink:'#fffaf1',trim:'#9c0922',patch:'#00884a'},
  {main:'#fffdf6',edge:'#8091b0',fold:'#c9d5ea',light:'#fff',stripe:'#e41531',ink:'#e01230',trim:'#fffcf4',patch:'#088952'},
- {main:'#1a1b26',edge:'#080915',fold:'#10111b',light:'#414553',stripe:'#e51931',ink:'#fffef5',trim:'#d42033',patch:'#e8e8e5'}
+ {main:'#1a1b26',edge:'#080915',fold:'#10111b',light:'#414553',stripe:'#e51931',ink:'#fffef5',trim:'#d42033',patch:'#e8e8e5'},
+ {main:'#d93228',edge:'#7e1720',fold:'#b52621',light:'#ef5140',stripe:'#f9edcf',ink:'#fff2d4',trim:'#781923',patch:'#171923'}
 ];
 const digits=[
  ['01110','11011','11011','11011','11011','11011','01110'],
@@ -947,6 +950,73 @@ function cloth(k){
    line(28,30,34,32,k===kits[2]?D:'#f7cf46',2)
  })
 }
+// Christmas knit: cream shoulders, dark skyline, Nordic stars and cream lion.
+const knitDark='#171923',knitCream='#f9edcf';
+function snowStar(x,y,scale=1){
+ shape(x,y,scale,false,()=>{
+  for(const d of [-1,1]){
+   line(0,0,d*5,0,knitDark);line(0,0,0,d*5,knitDark);
+   for(const e of [-1,1]){line(d*2,e*2,d*5,e*5,knitDark);box(d*3-1,e*3-1,2,2,knitDark)}
+  }
+  dot(0,0,'#e9503c')
+ })
+}
+function winterPattern(outline,top,band,width,scale=1){
+ c.save();c.beginPath();c.moveTo(outline[0],outline[1]);
+ for(let i=2;i<outline.length;i+=2)c.lineTo(outline[i],outline[i+1]);c.closePath();c.clip();
+ box(-width,top,width*2,band-top+1,knitCream);
+ box(-width,band-3*scale,width*2,6*scale,knitDark);
+ for(let j=-Math.ceil(width/(7*scale));j<=Math.ceil(width/(7*scale));j++){
+  const x=j*7*scale,h=[5,9,12,7,15,8,6][(j%7+7)%7]*scale;
+  box(x-2*scale,band-h,5*scale,h,knitDark);
+  poly([x-3*scale,band-h,x,band-h-4*scale,x+3*scale,band-h],knitDark);
+  if(h>=10*scale)box(x,band-h+3*scale,scale,2*scale,knitCream)
+ }
+ for(let x=-width+5*scale;x<=width;x+=14*scale){
+  snowStar(x,band+8*scale,scale*.8);
+  poly([x+7*scale,band+6*scale,x+9*scale,band+8*scale,x+7*scale,band+10*scale,x+5*scale,band+8*scale],knitDark)
+ }
+ c.restore()
+}
+function winterLion(x,y,scale){
+ shape(x,y,scale,false,()=>{
+  // Stylized roaring lion head, adapted to the sweater's tiny pixel scale.
+  poly([-6,-6,-2,-7,2,-8,1,-6,5,-6,4,-4,7,-3,7,0,5,2,4,1,3,4,1,5,0,7,-2,4,-3,6,-4,2,-6,4,-6,0,-8,2,-7,-2,-9,-1,-6,-5],knitCream);
+  poly([-6,-2,-3,-5,0,-5,-2,-3,-4,-1,-3,0,-4,3,-5,1,-5,-1],kits[3].main);
+  poly([1,-5,4,-4,6,-3,6,-1,4,0,3,-1,2,1,2,3,0,5,-1,1,0,0,-1,-2,1,-3],kits[3].main);
+  dot(3,-3,knitCream);dot(6,-2,knitCream);line(-1,-1,1,-3,knitCream);
+  path([4,0,5,0,4,2,2,3],knitCream);
+ })
+}
+function winterNumber(id){
+ const pair=id===0?[1,7]:[2,8];
+ pair.forEach((n,i)=>digits[n].forEach((row,y)=>{
+  for(let x=0;x<5;x++)if(row[x]==='1')box(-11+12*i+2*x,-47+2*y,2,2,knitCream)
+ }))
+}
+function santaHat(){
+ poly([-20,-1,-19,-10,-13,-18,-5,-24,5,-25,13,-22,19,-14,24,-8,27,-7,28,2,20,4,14,-3,6,-5,-16,3],D);
+ poly([-17,-2,-16,-10,-10,-18,-4,-22,5,-23,12,-20,17,-13,23,-8,24,-3,19,-3,12,-9,4,-7,-14,1],'#df2836');
+ poly([-15,-7,-9,-17,-3,-21,5,-22,9,-20,1,-18,-5,-11,-7,-5],'#ff5b58');
+ path([6,-21,12,-17,15,-11,20,-7],'#9e152b',3);
+ poly([-20,-4,-15,-7,12,-7,17,-4,17,2,12,5,-15,5,-20,2],D);
+ poly([-18,-3,-13,-5,12,-5,15,-3,15,1,11,3,-14,3,-18,1],knitCream);
+ line(-15,-3,12,-3,F,2);line(-13,2,12,2,'#d4c5b4');
+ oval(25,0,6,6,D);oval(25,0,5,5,knitCream);oval(24,-1,3,2,F)
+}
+function santaHead(front){
+ if(front){
+  poly([-11,-6,-8,-10,8,-10,11,-6,11,5,6,12,-6,12,-11,5],D);
+  poly([-9,-5,-7,-8,7,-8,9,-5,9,4,5,10,-5,10,-9,4],'#e79a70');
+  box(-7,-1,14,5,'#ffbe8a');box(-5,1,2,2,D);box(3,1,2,2,D);
+  box(-2,7,4,1,'#a65445');shape(0,-5,.64,false,santaHat)
+ }else{
+  poly([-18,-6,-16,-14,13,-14,19,-7,19,5,13,12,-13,12,-17,7],D);
+  poly([-15,-7,-13,-12,12,-12,16,-7,16,5,12,9,-11,9,-15,5],'#79412e');
+  box(13,-1,4,7,'#e79a70');line(-13,6,11,9,'#4b2925',2);
+  shape(0,-1,.92,false,santaHat)
+ }
+}
 function shirt(canvas,index){
  const prev=c,k=kits[index];
  layer(canvas,96,91);c.translate(48,0);
@@ -955,15 +1025,24 @@ function shirt(canvas,index){
  for(let dir of [-1,1])shape(0,0,1,dir<0,()=>{
    poly([10,6,32,15,37,25,45,63,33,67,23,41,20,34,0,23,0,10],k.main);
    poly([25,32,30,39,36,65,33,67,23,43],k.fold);
-   poly([30,49,41,45,43,53,32,57],k.stripe);
-   line(33,59,42,55,index===2?F:k.stripe,2);
+    if(index===3){
+     winterPattern([10,6,32,15,37,25,45,63,33,67,23,41,20,34,0,23,0,10],5,27,48,.85);
+     line(33,59,42,55,knitDark,3)
+    }else{
+     poly([30,49,41,45,43,53,32,57],k.stripe);
+     line(33,59,42,55,index===2?F:k.stripe,2)
+    }
    path([28,16,32,18,36,29,38,41],k.light,2)
  });
  poly([-11,7,10,7,27,17,22,48,24,81,9,84,-11,84,-24,81,-23,38,-27,18],k.main);
  poly([-24,27,-18,38,-19,58,-12,79,-22,81],k.fold);
  poly([24,30,18,48,22,59,18,78,24,81,22,44],k.fold);
- if(index===2){
-  poly([-23,31,23,63,23,74,-23,42],k.stripe);
+  if(index===3){
+   winterPattern([-11,7,10,7,27,17,22,48,24,81,9,84,-11,84,-24,81,-23,38,-27,18],5,28,28,1);
+   winterLion(0,59,2.7);
+   for(let x=-20;x<=20;x+=3)line(x,77,x,81,k.fold,1)
+  }else if(index===2){
+   poly([-23,31,23,63,23,74,-23,42],k.stripe);
   path([-22,46,22,77],F,2)
  }else{
   poly([-22,41,24,68,24,80,12,83,-23,61],k.stripe);
@@ -972,9 +1051,11 @@ function shirt(canvas,index){
  path([-21,61,-21,79,-10,81,10,81,21,79,21,74],k.edge+'94',3);
  path([-12,6,-9,13,0,18,9,13,12,6],k.stripe,3);
  poly([-10,6,10,6,6,11,0,14,-7,11],D);
- cloth(k);crest(0,43);
- box(-10,61,21,3,index===2?F:'#0970ba');
- box(-6,62,2,1,k.main);box(-2,62,7,1,k.main);
+  if(index!==3){
+   cloth(k);crest(0,43);
+   box(-10,61,21,3,index===2?F:'#0970ba');
+   box(-6,62,2,1,k.main);box(-2,62,7,1,k.main)
+  }
  c=prev
 }
 
@@ -1072,23 +1153,33 @@ function goalie(p,index=playingKit(false)){
    let ex=rd(lerp(shx,xx,.67)+d*3),ey=rd(lerp(shy,yy,.6)+7);
    path([shx,shy,ex,ey,xx,yy],D,15);path([shx,shy,ex,ey,xx,yy],k.edge,12);
    path([shx,shy-2,ex,ey-3,xx,yy-3],k.main,9);
-   line(ex-3,ey-3,ex+4,ey,k.stripe,4);line(ex-3,ey+1,ex+3,ey+3,index===2?F:k.stripe,1);
-   line(shx+d*4,shy-4,shx+d*8,shy-2,k.patch,4);
-   line(ex-2,ey-7,ex+2,ey-5,index===2?F:'#3253a0',3);
+    if(index===3){
+     line(shx,shy-3,shx+d*5,shy-2,knitCream,7);
+     line(ex-3,ey-3,ex+4,ey,knitDark,3);snowStar(ex,ey-2,.55)
+    }else{
+     line(ex-3,ey-3,ex+4,ey,k.stripe,4);line(ex-3,ey+1,ex+3,ey+3,index===2?F:k.stripe,1);
+     line(shx+d*4,shy-4,shx+d*8,shy-2,k.patch,4);
+     line(ex-2,ey-7,ex+2,ey-5,index===2?F:'#3253a0',3)
+    }
   }
   shape(sway,dy,1,false,()=>{
     poly([-19,-55,-12,-60,10,-60,19,-56,20,-47,17,-39,20,-29,12,-24,-12,-24,-19,-29,-16,-40,-20,-48],D);
     poly([-17,-54,-12,-58,10,-58,17,-55,18,-47,15,-39,17,-30,10,-27,-13,-27,-17,-31,-14,-41,-18,-49],k.fold);
     poly([-16,-53,-10,-57,9,-57,16,-53,13,-41,15,-32,8,-28,-13,-29,-13,-40,-16,-47],k.main);
     path([-16,-51,-14,-54,-9,-55],k.light,3);path([16,-51,14,-54,10,-55],k.light,2);
-    poly([-14,-46,15,-34,15,-30,10,-28,-14,-40],k.stripe);
+     if(index===3){
+      winterPattern([-16,-53,-10,-57,9,-57,16,-53,13,-41,15,-32,8,-28,-13,-29,-13,-40,-16,-47],-58,-47,17,.55);
+      winterLion(0,-34,1.1)
+     }else{
+     poly([-14,-46,15,-34,15,-30,10,-28,-14,-40],k.stripe);
     if(index===2)line(-14,-38,8,-28,F,1);else line(-14,-48,14,-37,k.stripe);
     for(const side of [-1,1]){
       line(side*10,-55,side*15,-53,k.patch,3);
       box(side>0?10:-15,-50,6,2,index===2?F:D)
     }
     crest(0,-41);
-    line(-5,-29,5,-29,index===2?F:'#345489',1)
+     line(-5,-29,5,-29,index===2?F:'#345489',1)
+     }
   });
   const pad=pads(drop);
   for(let i of [-1,1])shape(i*pad.x,pad.y,1,i<0,()=>{
@@ -1103,7 +1194,7 @@ function goalie(p,index=playingKit(false)){
   line(hx,hy,hx+18,hy,N,3);line(hx,hy-1,hx+17,hy-1,G);
   shape(blockX,blockY,1,false,blocker);
   shape(catchX,catchY,1,false,glove);
-  shape(sway+rd(lean*.2),-64+dy,1,false,mask)
+   shape(sway+rd(lean*.2),-64+dy,1,false,index===3?()=>santaHead(true):mask)
  })
 }
 const OB='#263e72';
@@ -1171,8 +1262,13 @@ function shooter(wind,follow,t,index=playingKit(true),id=shooterAt(),preview=fal
    // Far elbow.
    sleeve([-16+a,-69+high,-34+a,-61+high,-39+a,-47+high,-30+a,-41+high],k);
    path([-46+a,-62+high,-50+a,-53+high],TT,3);
-   path([-46+a,-47+high,-38+a,-43+high,-30+a,-42+high],stripe,6);
-   line(-47+a,-41+high,-33+a,-35+high,index===2?F:stripe,2);
+    if(index===3){
+      path([-34+a,-65+high,-38+a,-60+high],knitCream,7);
+      snowStar(-41+a,-49+high,.75);line(-42+a,-39+high,-34+a,-35+high,knitDark,2)
+    }else{
+      path([-46+a,-47+high,-38+a,-43+high,-30+a,-42+high],stripe,6);
+      line(-47+a,-41+high,-33+a,-35+high,index===2?F:stripe,2)
+    }
    shape(-28+a,-35+high,1,true,mitt);
    // Jersey.
    shape(a,high,1,false,()=>{
@@ -1182,8 +1278,11 @@ function shooter(wind,follow,t,index=playingKit(true),id=shooterAt(),preview=fal
     poly([-27,-68,-7,-78,10,-78,26,-74,24,-63,17,-55,19,-43,3,-41,-19,-45,-22,-53,-27,-60],T);
     path([-30,-67,-24,-73,-10,-79,9,-79,24,-76,28,-72],TT,3);
     path([-27,-70,-15,-74,-8,-73,4,-71,17,-76,25,-73],k.patch,4);
-    if(index===2){
-      poly([-26,-46,23,-69,23,-62,-26,-39],stripe);
+     if(index===3){
+       winterPattern([-26,-72,-9,-80,12,-81,29,-77,34,-68,27,-56,22,-44,24,-32,17,-29,-14,-28,-29,-32,-26,-46,-31,-60,-30,-67],-82,-64,35,.85);
+       winterNumber(id)
+     }else if(index===2){
+       poly([-26,-46,23,-69,23,-62,-26,-39],stripe);
       line(-25,-36,22,-59,F,2)
     }else{
       poly([-27,-42,21,-66,22,-52,-21,-30,-28,-33],stripe);
@@ -1192,20 +1291,27 @@ function shooter(wind,follow,t,index=playingKit(true),id=shooterAt(),preview=fal
     path([-26,-33,-13,-30,13,-31,22,-34],TD+'aa',2);
     line(-21,-59,-18,-55,TS,2);line(11,-39,18,-43,TS,2);
     // Shoulder lettering and individual number stay with the player through a role swap.
-    box(-20,-71,33,7,k.fold);backName(k);
-    playerNumber(id,k);
-    box(-13,-40,26,6,index===2?'#f4f1ee':'#16834a');box(-11,-38,3,2,index===2?D:F);
-    box(-6,-38,16,2,index===2?D:F);
+     if(index!==3){
+      box(-20,-71,33,7,k.fold);backName(k);
+      playerNumber(id,k);
+      box(-13,-40,26,6,index===2?'#f4f1ee':'#16834a');box(-11,-38,3,2,index===2?D:F);
+      box(-6,-38,16,2,index===2?D:F)
+     }
     box(-6,-86,23,9,D);box(9,-85,7,7,'#ce7559');box(13,-85,4,4,'#ffb882');
     path([-12,-78,-3,-74,9,-74,20,-79],D,4);
-    shape(6,-91,1,false,()=>helmet(k))
+     shape(6,-91,1,false,index===3?()=>santaHead(false):()=>helmet(k))
    });
    // Near arm and glove on the shaft.
    let sx=24+a,sy=-64+high,elx=rd(38+a+wind*5),ely=rd(-44+high-follow*8);
    sleeve([sx,sy,elx,ely,gx-4,gy],k);path([sx-5,sy+5,elx-5,ely+3,gx-4,gy+4],TS,7);
    path([sx-6,sy-6,sx,sy-9,sx+8,sy-6,sx+12,sy],TT,3);
-   line(sx-1,sy+4,sx+8,sy,k.patch,5);line(sx-2,sy+12,sx+14,sy+4,stripe,5);
-   line(sx+1,sy+18,sx+16,sy+10,index===2?F:stripe,2);line(elx-6,ely+5,elx+3,ely+7,TD,3);
+    if(index===3){
+      line(sx-3,sy-4,sx+9,sy-1,knitCream,8);line(sx-3,sy+3,sx+12,sy+3,knitDark,4);
+      snowStar(sx+8,sy+10,.7);line(elx-6,ely+5,elx+3,ely+7,knitDark,3)
+    }else{
+      line(sx-1,sy+4,sx+8,sy,k.patch,5);line(sx-2,sy+12,sx+14,sy+4,stripe,5);
+      line(sx+1,sy+18,sx+16,sy+10,index===2?F:stripe,2);line(elx-6,ely+5,elx+3,ely+7,TD,3)
+    }
    shape(gx,gy,1,false,mitt)
  })
 }
@@ -1834,7 +1940,7 @@ function roleToast(){
 }
 
 // Player identities and input schemes are stable. "side" tracks the local device's current role.
-function storedKit(i){const v=read('as-uniform-'+i);return /^[012]$/.test(v)?Number(v):i}
+function storedKit(i){const v=read('as-uniform-'+i);return /^[0123]$/.test(v)?Number(v):i}
 let lineup={kits:[storedKit(0),storedKit(1)],first:0,change:true};
 let aiDelay=1.9,aiWind=0,aiTarget=null,breakLeft=0;
 const seat=()=>connection?.host===false?1:0;
@@ -1906,7 +2012,7 @@ const locker=byId('locker');
 const wardrobeWords={
  en:{
   player:'Player',you:'You',rival:'Rival',computer:'CPU',space:'Space',enter:'Enter',arrowsName:'Arrows',
-  kitNames:['Home · Red','Away · White','Third · Black'],jersey:'Jersey',swap:'Swap roles',switchLabel:'Switch roles after 5 shots',switchNow:'Role switch',shoots:'shoots',
+  kitNames:['Home · Red','Away · White','Third · Black','Christmas'],jersey:'Jersey',swap:'Swap roles',switchLabel:'Switch roles after 5 shots',switchNow:'Role switch',shoots:'shoots',
   play:'Play',choose:'Choose roles & jerseys',invite:'Either player can create the game. Choose roles and jerseys together once connected.',joinCode:'Enter the six-digit code',give:'Share this code with the other player',wait:'Waiting for the other player. Your code is valid for five minutes.',
   linked:'Connected',readyNow:'Ready',waitingReady:'Ready · Undo',otherReady:'Ready',remote:'Other device',aimHint:'Hold and release',saveHint:'Move and block',
   goalieScore:'POINTS',soloGoal:'Stop the computer’s 10 shots. You get a point for every save or miss.',soloMove:'Move with the arrows, WASD or the four buttons. You can also drag the goalie on the ice.',soloCover:'Raise both gloves to cover high shots or drop to your knees to block low shots.',
@@ -1918,7 +2024,7 @@ const wardrobeWords={
  },
  fr:{
   player:'Joueur',you:'Vous',rival:'Adversaire',computer:'Ordi',space:'Espace',enter:'Entrée',arrowsName:'Flèches',
-  kitNames:['Domicile · Rouge','Extérieur · Blanc','Third · Noir'],jersey:'Maillot',swap:'Échanger les rôles',switchLabel:'Échanger les rôles après 5 tirs',switchNow:'Changement',shoots:'tire',
+  kitNames:['Domicile · Rouge','Extérieur · Blanc','Third · Noir','Noël'],jersey:'Maillot',swap:'Échanger les rôles',switchLabel:'Échanger les rôles après 5 tirs',switchNow:'Changement',shoots:'tire',
   play:'Jouer',choose:'Rôles et maillots',invite:'Chaque joueur peut créer la partie. Choisissez vos rôles et vos maillots une fois connectés.',joinCode:'Saisissez le code à six chiffres',give:'Transmettez ce code à l’autre joueur',wait:'En attente de l’autre joueur. Le code est valable cinq minutes.',
   linked:'Connectés',readyNow:'Prêt',waitingReady:'Prêt · Annuler',otherReady:'Prêt',remote:'Autre appareil',aimHint:'Maintenir et relâcher',saveHint:'Bouger et bloquer',
   goalieScore:'POINTS',soloGoal:'Défendez votre but sur les 10 tirs de l’ordinateur. Vous marquez un point par arrêt ou tir manqué.',soloMove:'Déplacez-vous avec les flèches, WASD, ZQSD ou les quatre boutons. Vous pouvez aussi glisser sur la glace.',soloCover:'Levez les gants pour les tirs en hauteur ou mettez-vous à genoux pour couvrir le bas du but.',
@@ -1942,8 +2048,9 @@ function drawPreview(i,shot,idx){
  if(shot)shooter(0,0,0,idx,i,true);
  else goalie(keeperPose({x:0,y:0,v:0}),idx);
  pc.clearRect(0,0,184,154);
- if(shot)pc.drawImage(playerArt,14,6,184,151,0,2,184,151);
- else pc.drawImage(keeperArt,33,42,94,88,8,0,168,154);
+  if(shot)pc.drawImage(playerArt,14,idx===3?0:6,184,idx===3?157:151,0,2,184,151);
+  else if(idx===3)pc.drawImage(keeperArt,32,35,96,95,12,0,160,154);
+  else pc.drawImage(keeperArt,33,42,94,88,8,0,168,154);
  c=prev
 }
 function changePreview(){
@@ -2046,7 +2153,7 @@ function bindLocker(){
 // The creator coordinates two ready flags. Neither device has a privileged playing role.
 function preferredKit(fallback){
  const n=read('as-network-jersey');
- return /^[012]$/.test(n)?Number(n):fallback
+ return /^[0123]$/.test(n)?Number(n):fallback
 }
 function startLobby(s,replay=false){
  s.choosing=true;s.checks=[false,false];s.version=0;s.synced=false;
@@ -2066,7 +2173,7 @@ function publishRoster(){
  send({type:'roster',kits:[...selections.kits],first:selections.first,change:selections.change,checks:[...s.checks],version:s.version});
  if(play)beginGame();else changePreview()
 }
-const validKit=v=>Number.isInteger(v)&&v>=0&&v<=2;
+const validKit=v=>Number.isInteger(v)&&v>=0&&v<kits.length;
 function editRoster(i,field,value){
  const s=connection;
  if(!s?.choosing||!s.synced)return;
