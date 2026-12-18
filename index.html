@@ -173,6 +173,10 @@
     #code { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
     #share, #watchForm button { width: 7rem; }
     #pairCode { color: #b90024; font-size: 2.5rem; font-weight: 900; letter-spacing: .16em; }
+    #videoInvite { margin: 4px 0 12px; }
+    #inviteFeedback { display: inline; margin-left: 8px; color: #554945; }
+    #inviteFallback { margin-top: 8px; }
+    #inviteLink { display: block; width: min(100%, 34rem); }
     #status { margin: 0; }
     section button:not([hidden]) + button:not([hidden]) { margin-left: 4px; }
     #status + button:not([hidden]), #status + button[hidden] ~ button:not([hidden]) { margin-top: 12px; }
@@ -406,6 +410,14 @@
 
     <section>
       <div id="pairCode" hidden></div>
+      <div id="videoInvite" hidden>
+        <button id="copyVideoInvite" type="button" data-i18n="Copy invitation link">Copier le lien d’invitation</button>
+        <span id="inviteFeedback" role="status"></span>
+        <div id="inviteFallback" hidden>
+          <label for="inviteLink" data-i18n="Invitation link">Lien d’invitation</label>
+          <input id="inviteLink" type="text" readonly autocomplete="off">
+        </div>
+      </div>
       <p id="status" role="status" data-i18n="Ready.">Prêt.</p>
       <div id="approvals"></div>
       <button id="end" type="button" hidden data-i18n="End session">Terminer la session</button>
@@ -496,6 +508,12 @@
     const french = {
       "Viewers connected: {value}/4.": "Appareils connectés : {value}/4.",
       "Viewer slots are full.": "Les quatre places de visionnage sont occupées.",
+      "Enter this code or share the invitation link with up to four viewers within five minutes.": "Saisissez ce code ou partagez le lien d’invitation avec quatre spectateurs au maximum dans les cinq minutes.",
+      "Copy invitation link": "Copier le lien d’invitation",
+      "Invitation link": "Lien d’invitation",
+      "Link copied.": "Lien copié.",
+      "Select and copy the link.": "Sélectionnez et copiez le lien.",
+      "Invitation received. Tap Watch to connect.": "Invitation reçue. Appuyez sur Regarder pour vous connecter.",
       "Enter this code on up to four viewing devices within five minutes.": "Saisissez ce code sur quatre appareils au maximum dans les cinq minutes.",
       "Play video": "Lire la vidéo",
       "Video could not start. Try a lower quality and tap Play video again.": "La vidéo n’a pas démarré. Baissez la qualité, puis appuyez de nouveau sur Lire la vidéo.",
@@ -630,7 +648,7 @@
         for (const node of document.querySelectorAll("[data-i18n]")) {
           node.textContent = translate(node.dataset.i18n);
         }
-        for (const node of document.querySelectorAll("#status, #qualityStatus, .hockey-status, .approval-message, #egg-quiz-result")) {
+        for (const node of document.querySelectorAll("#status, #qualityStatus, .hockey-status, .approval-message, #egg-quiz-result, #inviteFeedback")) {
           const entry = messages.get(node);
           if (entry) display(node, entry.message, entry.value);
         }
@@ -705,6 +723,34 @@
     let active;
     el("shareControls").hidden = !navigator.mediaDevices?.getDisplayMedia;
 
+    function clearVideoInvite() {
+      el("videoInvite").hidden = true;
+      el("inviteFallback").hidden = true;
+      el("inviteLink").value = "";
+      display(el("inviteFeedback"), "");
+    }
+
+    el("copyVideoInvite").onclick = async () => {
+      const run = active;
+      if (run?.role !== "sender" || !run.inviteCode || Date.now() >= run.deadline) return;
+      const url = new URL(location.pathname, location.origin);
+      url.searchParams.set("lang", language);
+      url.hash = "watch=" + run.inviteCode;
+      try {
+        await navigator.clipboard.writeText(url.href);
+        if (!isActive(run) || Date.now() >= run.deadline) return;
+        el("inviteFallback").hidden = true;
+        display(el("inviteFeedback"), "Link copied.");
+      } catch {
+        if (!isActive(run) || Date.now() >= run.deadline) return;
+        el("inviteLink").value = url.href;
+        el("inviteFallback").hidden = false;
+        el("inviteLink").focus();
+        el("inviteLink").select();
+        display(el("inviteFeedback"), "Select and copy the link.");
+      }
+    };
+
     function randomDigits(digits) {
       const range = 10 ** digits;
       const limit = Math.floor(2 ** 32 / range) * range;
@@ -765,6 +811,7 @@
       display(qualityStatus, "");
       el("qualityControls").hidden = true;
       el("pairCode").hidden = true;
+      clearVideoInvite();
       el("setup").hidden = false;
       el("end").hidden = true;
       say(message);
@@ -938,6 +985,7 @@
         run.deadline = Date.now() + codeLifetime;
         run.expiry = setTimeout(() => {
           el("pairCode").hidden = true;
+          clearVideoInvite();
           for (const viewer of run.viewers) {
             if (!viewer.call) closeViewer(viewer);
           }
@@ -945,9 +993,11 @@
           else end(run, "Code expired. Start a new share.");
         }, codeLifetime);
 
+        run.inviteCode = code;
         el("pairCode").textContent = code;
         el("pairCode").hidden = false;
-        say("Enter this code on up to four viewing devices within five minutes.");
+        el("videoInvite").hidden = false;
+        say("Enter this code or share the invitation link with up to four viewers within five minutes.");
       });
 
       peer.on("connection", connection => {
@@ -1265,6 +1315,14 @@
         end(run, "Connection setup failed.");
       }
     };
+
+    const initialLang = new URLSearchParams(location.search).get("lang");
+    if (initialLang === "en") document.querySelector('[data-language="en"]').click();
+    const videoInvitation = /^#watch=([0-9]{5})$/.exec(location.hash);
+    if (videoInvitation && videoInvitation[1] !== "00944") {
+      el("code").value = videoInvitation[1];
+      say("Invitation received. Tap Watch to connect.");
+    }
 
     el("end").onclick = () => end(active, "Session ended.");
     window.addEventListener("pagehide", () => end(active, "Session ended."));
