@@ -7,7 +7,7 @@
   <iframe src="hockey.html" title="Alpine Shootout" allowfullscreen
           style="display:block;width:100%;height:clamp(440px,82dvh,960px);border:0"></iframe>
 
-  Start with ?mode=solo or ?mode=online to choose a different mode.
+  Solo is the default. Use ?mode=shared or ?mode=online to select a multiplayer mode.
   For an initial language, use hockey.html?lang=fr or hockey.html?lang=en
   One-screen and solo matches also work offline. Two-device mode uses PeerJS.
 -->
@@ -484,9 +484,9 @@ body.duel:not(.practiceNet) .mark:is(.miss,.goal):after,body.duel:not(.practiceN
    <button class="pixel" id="lockerLang">FR</button>
   </header>
   <div id="gameTabs" class="frame"><div class="inner track">
-    <button data-tab="shared"><svg viewBox="0 0 22 18"><use href="#playersIcon"/></svg><span id="sharedTab"></span></button>
-    <button data-tab="network"><svg viewBox="0 0 24 20"><path d="M0 1h14v2H2v12h9v2H0zM11 6h12v14H11zm2 2v8h8V8z" fill-rule="evenodd"/></svg><span id="netTab"></span></button>
     <button data-tab="solo"><svg viewBox="0 0 18 20"><path d="M5 1h8v2h1v6h-2v2H6V9H4V3h1zm-2 12h12v2h2v5H1v-5h2z"/></svg><span id="soloTab"></span></button>
+    <button data-tab="network"><svg viewBox="0 0 24 20"><path d="M0 1h14v2H2v12h9v2H0zM11 6h12v14H11zm2 2v8h8V8z" fill-rule="evenodd"/></svg><span id="netTab"></span></button>
+    <button data-tab="shared"><svg viewBox="0 0 22 18"><use href="#playersIcon"/></svg><span id="sharedTab"></span></button>
   </div></div>
   <div class="linked" hidden id="linked"><div id="linkStatus"></div><button id="exitRoom"></button></div>
   <div class="players">
@@ -1713,7 +1713,7 @@ const words={
 };
 for(let lang of ['fr','en'])Object.assign(I18N[lang],words[lang]);
 const query=new URLSearchParams(location.search);
-let side=query.get('mode')==='solo'?'solo':'shared';
+let side=['shared','online'].includes(query.get('mode'))?'shared':'solo';
 const duel=()=>side!=='solo',online=()=>side==='shot'||side==='keep',defends=()=>canDefend();
 const padsHeld=new Map(),padButtons=[...byId('goaliePad').querySelectorAll('button')];
 let padDrag=null,keeper={x:0,v:0,y:0},remoteKeeper={x:0,v:0,y:0},connection=null,peerAttempt=null,sendAt=0;
@@ -1933,7 +1933,7 @@ for(const key of ['en','fr']){
  const a=wardrobeWords[key];
  Object.assign(I18N[key],a,{intro:a.invite,useCode:a.joinCode,ready:a.give,lobbyHint:a.wait,twoHow:a.onlineHow,swapNote:a.swapReady,askJoin:a.joinCode})
 }
-let selections={kits:[...lineup.kits],first:0,change:true,level,kind:'shared'};
+let selections={kits:[...lineup.kits],first:0,change:true,level,kind:side};
 function drawPreview(i,shot,idx){
  // Reuse the actual animated jersey, equipment and number in the dressing room.
  const prev=c,cv=byId('portrait'+i),pc=cv.getContext('2d');
