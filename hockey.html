@@ -542,7 +542,7 @@ body.duel:not(.practiceNet) .mark:is(.miss,.goal):after,body.duel:not(.practiceN
 (()=>{
 'use strict';
 const byId=id=>document.getElementById(id), cv=byId('rink'), ctx=cv.getContext('2d',{alpha:false});
-const off=()=>document.createElement('canvas'), world=off(), people=off(), playerArt=off(), keeperArt=off(), ink=off();
+const off=()=>document.createElement('canvas'), world=off(), people=off(), playerArt=off(), keeperArt=off(), keeperFestiveArt=off(), ink=off();
 let c=ctx,W,H,C,pitch,skyline,base,unit,netW,netH,goalTop,PX,PY,skaterUnit,stance,mobile,low,seed=42;
 const rd=Math.round, floor=Math.floor, abs=Math.abs, min=Math.min, max=Math.max, sin=Math.sin,cos=Math.cos, PI=Math.PI;
 const clamp=(x,lo=0,hi=1)=>max(lo,min(x,hi));
@@ -593,10 +593,10 @@ function shine(x,y,s,col){
 function shape(x,y,scale,flip,draw){
  c.save();c.translate(rd(x),rd(y));c.scale(flip?-scale:scale,scale);draw();c.restore()
 }
-function sprite(surface,x,y,scale,draw){
+function sprite(surface,x,y,scale,draw,resolution=1){
  const parent=c;c=surface.getContext('2d');c.clearRect(0,0,surface.width,surface.height);
- c.save();c.translate(80,123);draw();c.restore();c=parent;
- c.drawImage(surface,rd(x-80*scale),rd(y-123*scale),rd(surface.width*scale),rd(surface.height*scale))
+ c.save();c.scale(resolution,resolution);c.translate(80,123);draw();c.restore();c=parent;
+ c.drawImage(surface,rd(x-80*scale),rd(y-123*scale),rd(surface.width*scale/resolution),rd(surface.height*scale/resolution))
 }
 function layout(){
  let r=cv.getBoundingClientRect(),aspect=r.width/max(1,r.height);mobile=aspect<.91;low=r.height<510;
@@ -889,7 +889,7 @@ function buildWorld(){
  for(let a of spectators)fan(a,0);
  c.restore();
  for(let i=0;i<W*.122;i++)snow.push({x:rand()*W,y:rand()*H,v:range(3,13),w:rand()*6});
- layer(keeperArt,160,139);layer(playerArt,235,161);layer(ink);c=ctx
+ layer(keeperArt,160,139);layer(keeperFestiveArt,480,417);layer(playerArt,235,161);layer(ink);c=ctx
 }
 
 // Four original pixel uniforms, based on the LHC 2026/27 home, away and third kits.
@@ -1160,7 +1160,8 @@ function goalie(p,index=playingKit(false)){
  const k=kits[index];
  const {x,lean,drop,catchX,catchY,blockX,blockY}=p;
  const sway=rd(lean),dy=rd(drop);
- sprite(keeperArt,C+x*unit,base+4*unit,unit,()=>{
+ const festive=index===3;
+ sprite(festive?keeperFestiveArt:keeperArt,C+x*unit,base+4*unit,unit,()=>{
   oval(0,1,40+max(0,dy),5,'#344d8099');
   for(let i of [-1,1]){
    line(sway,-36+dy,i*(16+max(0,dy)*.59),-25+max(0,dy),D,21);
@@ -1187,7 +1188,8 @@ function goalie(p,index=playingKit(false)){
     path([-16,-51,-14,-54,-9,-55],k.light,3);path([16,-51,14,-54,10,-55],k.light,2);
      if(index===3){
       winterPattern([-16,-53,-10,-57,9,-57,16,-53,13,-41,15,-32,8,-28,-13,-29,-13,-40,-16,-47],-58,-49,17,.55);
-      winterLion(0,-36,.52)
+      // The same emblem as the jersey selector, rendered on the high-resolution keeper sprite.
+       c.save();c.translate(0,-36.5);c.scale(.7,.6);winterLion(0,0,1);c.restore()
      }else{
      poly([-14,-46,15,-34,15,-30,10,-28,-14,-40],k.stripe);
     if(index===2)line(-14,-38,8,-28,F,1);else line(-14,-48,14,-37,k.stripe);
@@ -1213,7 +1215,7 @@ function goalie(p,index=playingKit(false)){
   shape(blockX,blockY,1,false,blocker);
   shape(catchX,catchY,1,false,glove);
    shape(sway+rd(lean*.2),-64+dy,1,false,index===3?()=>santaHead(true):mask)
- })
+ },festive?3:1)
 }
 const OB='#263e72';
 function skate(){
@@ -2067,7 +2069,7 @@ function drawPreview(i,shot,idx){
  else goalie(keeperPose({x:0,y:0,v:0}),idx);
  pc.clearRect(0,0,184,154);
   if(shot)pc.drawImage(playerArt,14,idx===3?0:6,184,idx===3?157:151,0,2,184,151);
-  else if(idx===3)pc.drawImage(keeperArt,32,35,96,95,12,0,160,154);
+  else if(idx===3)pc.drawImage(keeperFestiveArt,96,105,288,285,12,0,160,154);
   else pc.drawImage(keeperArt,33,42,94,88,8,0,168,154);
  c=prev
 }
